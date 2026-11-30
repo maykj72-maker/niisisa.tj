@@ -368,7 +368,7 @@ function AdminSection() {
             </Box>
             {error && <Alert severity="error" onClose={() => setError("")}>{error}</Alert>}
             {gate === "denied" && (
-              <Alert severity="warning" action={<Button color="inherit" size="small" href="/">{tr("Войти", "Ворид шудан")}</Button>}>
+              <Alert severity="warning" action={<Button color="inherit" size="small" href="/registry">{tr("Войти", "Ворид шудан")}</Button>}>
                 {tr("Раздел доступен только администратору. Войдите как администратор.", "Ин бахш танҳо барои маъмур дастрас аст. Ҳамчун маъмур ворид шавед.")}
               </Alert>
             )}

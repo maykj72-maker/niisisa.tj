@@ -12,9 +12,9 @@ import "../architecture/modern-theme.css";
 
 export default function NewsPageContent() {
   const language = useSiteLanguage();
-  const isRussian = language === "ru";
+  const isRussian = language !== "tg";
 
-  const changeLanguage = (next: "tg" | "ru") => {
+  const changeLanguage = (next: "tg" | "ru" | "en") => {
     setSiteLanguage(next);
   };
 

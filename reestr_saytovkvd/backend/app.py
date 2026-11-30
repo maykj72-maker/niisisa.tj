@@ -834,7 +834,8 @@ def ensure_db() -> None:
         )
 
     cert_count = conn.execute("SELECT COUNT(*) FROM certificates").fetchone()[0]
-    if cert_count == 0:
+    # Demo certificates are for local development only; never invent public records in production.
+    if cert_count == 0 and not IS_PRODUCTION:
         sample_certificates = [
             (
                 "cert-1",

@@ -54,10 +54,10 @@ function getNewsMedia(item: NewsItem): NewsMedia[] {
   return (item.images || []).map((src) => ({ src, type: "image", caption: "", caption_ru: "", alt: "" }));
 }
 
-function formatDate(value: string, language: "tg" | "ru") {
+function formatDate(value: string, language: "tg" | "ru" | "en") {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
-  return new Intl.DateTimeFormat(language === "ru" ? "ru-RU" : "tg-TJ", {
+  return new Intl.DateTimeFormat(language !== "tg" ? "ru-RU" : "tg-TJ", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -77,7 +77,7 @@ function readAuth(): StoredAuth | null {
   }
 }
 
-export default function NewsFeed({ limit, language }: { limit?: number; language?: "tg" | "ru" }) {
+export default function NewsFeed({ limit, language }: { limit?: number; language?: "tg" | "ru" | "en" }) {
   const siteLanguage = useSiteLanguage();
   const activeLanguage = language ?? siteLanguage;
   const [news, setNews] = useState<NewsItem[]>([]);
