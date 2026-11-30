@@ -46,9 +46,9 @@ type SidebarLink = { group?: string; href: string; label: string; icon: typeof L
 
 const linksByRole = {
   admin: [
-    { group: "Главное", href: "/?adminSection=overview", label: "Панель управления", icon: LayoutDashboard },
-    { group: "Главное", href: "/?adminSection=applications", label: "Заявки и реестр", icon: BadgeCheck },
-    { group: "Главное", href: "/?adminSection=news", label: "Новости", icon: Newspaper },
+    { group: "Главное", href: "/registry?adminSection=overview", label: "Панель управления", icon: LayoutDashboard },
+    { group: "Главное", href: "/registry?adminSection=applications", label: "Заявки и реестр", icon: BadgeCheck },
+    { group: "Главное", href: "/registry?adminSection=news", label: "Новости", icon: Newspaper },
     { group: "Главное", href: "/admin/messages", label: "Сообщения", icon: Mail },
     { group: "Главная страница", href: "/admin/slides", label: "Слайды", icon: ImageIcon },
     { group: "Главная страница", href: "/admin/home-blocks", label: "Блоки главной", icon: Layers },
@@ -58,7 +58,7 @@ const linksByRole = {
     { group: "Каталоги", href: "/admin/goods-categories", label: "Категории товаров", icon: Tag },
     { group: "Каталоги", href: "/admin/projects", label: "Проекты", icon: FolderKanban },
     { group: "Каталоги", href: "/admin/project-categories", label: "Категории проектов", icon: Tag },
-    { group: "Содержимое сайта", href: "/?adminSection=site-content", label: "Управление сайтом", icon: Settings2 },
+    { group: "Содержимое сайта", href: "/registry?adminSection=site-content", label: "Управление сайтом", icon: Settings2 },
     { group: "Содержимое сайта", href: "/admin/pages", label: "Страницы", icon: FileText },
     { group: "Содержимое сайта", href: "/admin/about", label: "О предприятии", icon: Info },
     { group: "Содержимое сайта", href: "/documents", label: "Документы", icon: FileText },
@@ -127,20 +127,20 @@ export default function DashboardSidebar({ role }: { role: DashboardRole }) {
 
   return (
     <aside className="registry-dashboard-sidebar" aria-label={tr("Навигация личного кабинета", "Навигатсияи кабинети шахсӣ")}>
-      <Link className="registry-dashboard-sidebar__brand" href="/" aria-label={tr("К реестру сертификатов", "Ба феҳристи сертификатҳо")}>
+      <Link className="registry-dashboard-sidebar__brand" href="/registry" aria-label={tr("К реестру сертификатов", "Ба феҳристи сертификатҳо")}>
         <Image src="/company-logo.jpg" alt="" width={66} height={66} priority />
       </Link>
       <nav className="registry-dashboard-sidebar__nav">
         {links.map(({ group, href, label, icon: Icon }, index) => {
           const showGroup = Boolean(group) && group !== links[index - 1]?.group;
-          const section = href.startsWith("/?adminSection=")
+          const section = href.startsWith("/registry?adminSection=")
             ? href.split("=").at(-1) as AdminSection
             : null;
           const [targetPath, targetAnchor] = href.split("#");
           const isActive = section
-            ? pathname === "/" && adminSection === section
+            ? pathname === "/registry" && adminSection === section
             : href.startsWith("#")
-              ? pathname === "/" && (hash === href || (!hash && href === "#dashboard-top"))
+              ? pathname === "/registry" && (hash === href || (!hash && href === "#dashboard-top"))
               : pathname === targetPath
                 && (!targetAnchor || hash === `#${targetAnchor}`);
 

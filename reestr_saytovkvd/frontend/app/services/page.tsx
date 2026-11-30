@@ -380,7 +380,7 @@ export default function ServicesPage() {
           ) : (
             <Alert
               severity="info"
-              action={<Button component={Link} href="/" color="inherit">{tr("Войти / регистрация", "Воридшавӣ / бақайдгирӣ")}</Button>}
+              action={<Button component={Link} href="/registry" color="inherit">{tr("Войти / регистрация", "Воридшавӣ / бақайдгирӣ")}</Button>}
             >
               {tr("Для отправки и отслеживания заявки войдите в кабинет заявителя.", "Барои фиристодан ва пайгирии дархост ба кабинети довталаб ворид шавед.")}
             </Alert>

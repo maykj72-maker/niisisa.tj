@@ -298,14 +298,14 @@ export default function ArchitecturePage() {
   }, []);
 
   const contentList = <T,>(section: keyof typeof defaultSiteContent) =>
-    (siteContent[language === "ru" ? `${section}Ru` : section] ??
-      (language === "ru" ? defaultRussianContent[`${section}Ru`] : defaultSiteContent[section])) as T;
+    (siteContent[language !== "tg" ? `${section}Ru` : section] ??
+      (language !== "tg" ? defaultRussianContent[`${section}Ru`] : defaultSiteContent[section])) as T;
 
   const siteCopy = (contentList<typeof defaultSiteContent.siteCopy>("siteCopy")[0] ||
-    (language === "ru" ? russianSiteCopy : defaultSiteContent.siteCopy[0])) as typeof defaultSiteContent.siteCopy[0];
+    (language !== "tg" ? russianSiteCopy : defaultSiteContent.siteCopy[0])) as typeof defaultSiteContent.siteCopy[0];
   const copy = (key: keyof typeof defaultSiteContent.siteCopy[0]) => siteCopy[key];
   const contactInfo = contentList<typeof defaultSiteContent.contactInfo>("contactInfo")[0] ||
-    (language === "ru" ? russianContent.contactInfo[0] : defaultSiteContent.contactInfo[0]) as typeof defaultSiteContent.contactInfo[0];
+    (language !== "tg" ? russianContent.contactInfo[0] : defaultSiteContent.contactInfo[0]) as typeof defaultSiteContent.contactInfo[0];
   const contactLinks = contentList<typeof defaultSiteContent.contacts>("contacts");
 
   return (
@@ -317,7 +317,7 @@ export default function ArchitecturePage() {
             <a href={copy("governmentUrl")} target="_blank" rel="noreferrer">
               {copy("governmentLink")} <ArrowUpRight size={14} />
             </a>
-            <div className="portal-language-switch" aria-label={language === "ru" ? "Язык сайта" : "Забони сомона"}>
+            <div className="portal-language-switch" aria-label={language !== "tg" ? "Язык сайта" : "Забони сомона"}>
               <Languages size={14} aria-hidden="true" />
               <button
                 type="button"
@@ -370,7 +370,7 @@ export default function ArchitecturePage() {
             </h1>
             <p className="portal-hero__lead">{copy("heroLead")}</p>
             <div className="portal-hero__actions">
-              <Link className="portal-button portal-button--light" href="/">
+              <Link className="portal-button portal-button--light" href="/registry">
                 {copy("heroRegistryButton")} <ArrowRight size={17} />
               </Link>
               <a className="portal-text-link" href="#about">
@@ -415,13 +415,13 @@ export default function ArchitecturePage() {
         </div>
       </section>
 
-      <section className="portal-quick-links" aria-label={language === "ru" ? "Основные направления" : "Самтҳои асосӣ"}>
+      <section className="portal-quick-links" aria-label={language !== "tg" ? "Основные направления" : "Самтҳои асосӣ"}>
         <div className="portal-container portal-quick-links__inner">
           {[
-            { href: "#areas", icon: Ruler, title: language === "ru" ? "Архитектура и строительство" : "Меъморӣ ва сохтмон" },
-            { href: "#laboratory", icon: FlaskConical, title: language === "ru" ? "Испытания и лаборатория" : "Озмоиш ва озмоишгоҳ" },
-            { href: "#standards", icon: BookOpenCheck, title: language === "ru" ? "Научные исследования" : "Таҳқиқоти илмӣ" },
-            { href: "#digital", icon: Monitor, title: language === "ru" ? "Цифровые технологии" : "Технологияҳои рақамӣ" },
+            { href: "#areas", icon: Ruler, title: language !== "tg" ? "Архитектура и строительство" : "Меъморӣ ва сохтмон" },
+            { href: "#laboratory", icon: FlaskConical, title: language !== "tg" ? "Испытания и лаборатория" : "Озмоиш ва озмоишгоҳ" },
+            { href: "#standards", icon: BookOpenCheck, title: language !== "tg" ? "Научные исследования" : "Таҳқиқоти илмӣ" },
+            { href: "#digital", icon: Monitor, title: language !== "tg" ? "Цифровые технологии" : "Технологияҳои рақамӣ" },
           ].map(({ href, icon: Icon, title }) => (
             <Link className="portal-quick-link" href={href} key={href}>
               <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
@@ -443,11 +443,11 @@ export default function ArchitecturePage() {
             <p>{copy("aboutParagraph2")}</p>
           </div>
         </div>
-        <div className="portal-container portal-institute-facts" aria-label={language === "ru" ? "Факты об институте" : "Маълумот дар бораи пажӯҳишгоҳ"}>
+        <div className="portal-container portal-institute-facts" aria-label={language !== "tg" ? "Факты об институте" : "Маълумот дар бораи пажӯҳишгоҳ"}>
           {[
-            { value: "20", label: language === "ru" ? "лет научной работы" : "соли фаъолияти илмӣ" },
-            { value: "199+", label: language === "ru" ? "строительных нормативных документов" : "ҳуҷҷати меъёрии сохтмонӣ" },
-            { value: "2014", label: language === "ru" ? "год начала курсов повышения квалификации" : "оғози курсҳои такмили ихтисос" },
+            { value: "20", label: language !== "tg" ? "лет научной работы" : "соли фаъолияти илмӣ" },
+            { value: "199+", label: language !== "tg" ? "строительных нормативных документов" : "ҳуҷҷати меъёрии сохтмонӣ" },
+            { value: "2014", label: language !== "tg" ? "год начала курсов повышения квалификации" : "оғози курсҳои такмили ихтисос" },
           ].map((fact) => (
             <div className="portal-institute-fact" key={fact.value}>
               <strong>{fact.value}</strong>
@@ -694,7 +694,7 @@ export default function ArchitecturePage() {
       <footer className="portal-footer">
         <div className="portal-container portal-footer__inner">
           <span>{copy("footerCopyright")}</span>
-          <Link href="/">{copy("footerRegistryLink")} <ArrowRight size={15} /></Link>
+          <Link href="/registry">{copy("footerRegistryLink")} <ArrowRight size={15} /></Link>
         </div>
       </footer>
     </main>
