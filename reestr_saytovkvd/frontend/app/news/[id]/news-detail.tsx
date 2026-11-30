@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowLeft, LoaderCircle } from "lucide-react";
 import "../../architecture/architecture.css";
-import { setSiteLanguage, useSiteLanguage } from "../../architecture/site-language";
+import { useSiteLanguage } from "../../architecture/site-language";
 import "../../architecture/modern-theme.css";
 import { API_BASE } from "../../api-config";
 import SiteNavigation from "../../site-navigation";
@@ -119,10 +119,6 @@ export default function NewsDetail({ id }: { id: string }) {
           <span>{language !== "tg" ? "Республика Таджикистан" : "Ҷумҳурии Тоҷикистон"}</span>
           <div className="portal-ribbon__actions">
             <Link href="/news">{language !== "tg" ? "Назад к новостям" : "Бозгашт ба ахбор"}</Link>
-            <div className="portal-language-switch" aria-label={language !== "tg" ? "Язык сайта" : "Забони сомона"}>
-              <button type="button" aria-pressed={language === "tg"} onClick={() => setSiteLanguage("tg")}>TJ</button>
-              <button type="button" aria-pressed={language === "ru"} onClick={() => setSiteLanguage("ru")}>RU</button>
-            </div>
           </div>
         </div>
       </div>

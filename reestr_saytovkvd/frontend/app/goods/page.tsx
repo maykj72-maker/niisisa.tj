@@ -40,12 +40,12 @@ export default function GoodsPage() {
         <Container className="utility-page__container" maxWidth="lg" sx={{ py: 4 }}>
           <Stack spacing={2.5}>
             <Box className="utility-page__hero">
-              <Typography variant="overline">{tr("Каталог", "Феҳрист")}</Typography>
+              <Typography variant="overline">{tr("Каталог", "Феҳрист", "Catalogue")}</Typography>
               <Typography variant="h3" component="h1" sx={{ fontWeight: 800, fontSize: { xs: 30, md: 40 } }}>
-                {tr("Товары", "Молҳо")}
+                {tr("Товары", "Молҳо", "Goods")}
               </Typography>
             </Box>
-            {loaded && goods.length === 0 && <Typography color="text.secondary">{tr("Товаров пока нет.", "Ҳоло мол нест.")}</Typography>}
+            {loaded && goods.length === 0 && <Typography color="text.secondary">{tr("Товаров пока нет.", "Ҳоло мол нест.", "No goods yet.")}</Typography>}
             <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)" }, gap: 2 }}>
               {goods.map((item) => {
                 const d = item.data;
@@ -59,16 +59,16 @@ export default function GoodsPage() {
                     <CardContent>
                       {category && <Chip size="small" label={category} sx={{ mb: 1 }} />}
                       <Typography variant="h6" sx={{ fontWeight: 750 }}>{tr(d.title, d.title_tj || d.title)}</Typography>
-                      {d.sku && <Typography variant="caption" color="text.secondary">{tr("Артикул", "Рамз")}: {d.sku}</Typography>}
+                      {d.sku && <Typography variant="caption" color="text.secondary">{tr("Артикул", "Рамз", "Article no.")}: {d.sku}</Typography>}
                       {(d.text || d.text_tj) && (
                         <Typography color="text.secondary" sx={{ mt: 1 }}>{tr(d.text, d.text_tj || d.text)}</Typography>
                       )}
                       <Typography variant="h6" sx={{ mt: 1.5, fontWeight: 800 }}>
-                        {d.price} {tr("сомони", "сомонӣ")}
+                        {d.price} {tr("сомони", "сомонӣ", "somoni")}
                       </Typography>
                       {d.document && (
                         <Button component="a" href={d.document} target="_blank" rel="noopener noreferrer" size="small" sx={{ mt: 1 }}>
-                          {tr("Документ (PDF)", "Ҳуҷҷат (PDF)")}
+                          {tr("Документ (PDF)", "Ҳуҷҷат (PDF)", "Document (PDF)")}
                         </Button>
                       )}
                     </CardContent>

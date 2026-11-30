@@ -6,6 +6,7 @@ import "./design/shell.css";
 import "./globals.css";
 import "./dark-fixes.css";
 import "./mobile-fixes.css";
+import "./design/pages.css";
 import LangSync from "./design/lang-sync";
 
 // cyrillic-ext carries the Tajik letters Ғ Ӣ Қ Ӯ Ҳ Ҷ; latin-only fonts would fall back to system glyphs.

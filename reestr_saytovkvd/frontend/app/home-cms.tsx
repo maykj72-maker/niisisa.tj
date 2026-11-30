@@ -117,7 +117,7 @@ export default function HomeCms() {
 
       {advantages.length > 0 && (
         <Box>
-          {heading(tr("Преимущества", "Бартариҳо"))}
+          {heading(tr("Преимущества", "Бартариҳо", "Benefits"))}
           <Box sx={grid}>
             {advantages.map((item) => (
               <Card key={item.id} sx={{ borderRadius: 3 }}>
@@ -135,7 +135,7 @@ export default function HomeCms() {
 
       {products.length > 0 && (
         <Box>
-          {heading(tr("Наши продукты", "Маҳсулоти мо"))}
+          {heading(tr("Наши продукты", "Маҳсулоти мо", "Our products"))}
           <Box sx={grid}>
             {products.map((item) => (
               <Card key={item.id} sx={{ borderRadius: 3, overflow: "hidden" }}>
