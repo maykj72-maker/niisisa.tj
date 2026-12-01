@@ -7,6 +7,7 @@ import { ArrowUpRight, Eye, FileText, Globe2, ImagePlus, Link2, LoaderCircle, Pl
 import { useSiteLanguage } from "./site-language";
 import { isAllowedMediaUrl, uploadMediaFile } from "../media-upload";
 import { API_BASE } from "../api-config";
+import { formatLongDate } from "../format-date";
 
 type NewsMedia = {
   src: string;
@@ -57,11 +58,7 @@ function getNewsMedia(item: NewsItem): NewsMedia[] {
 function formatDate(value: string, language: "tg" | "ru" | "en") {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
-  return new Intl.DateTimeFormat(language === "en" ? "en-GB" : language === "tg" ? "tg-TJ" : "ru-RU", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(date);
+  return formatLongDate(date, language);
 }
 
 function readAuth(): StoredAuth | null {

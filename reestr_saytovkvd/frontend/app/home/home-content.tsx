@@ -13,6 +13,7 @@ import { leaders } from "../architecture/organization-data";
 import HomeCmsSections, { SlideDots, useHomeSlides } from "./home-cms";
 import { cmsText } from "../cms";
 import "./home.css";
+import { formatLongDate } from "../format-date";
 
 type NewsItem = { id: string; title: string; title_ru?: string | null; category: string; category_ru?: string | null; published_at: string };
 
@@ -48,10 +49,9 @@ export default function HomeContent() {
     return () => controller.abort();
   }, []);
 
-  const locale = language === "tg" ? "tg-TJ" : language === "en" ? "en-GB" : "ru-RU";
   const formatDate = (value: string) => {
     const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" }).format(date);
+    return Number.isNaN(date.getTime()) ? value : formatLongDate(date, language);
   };
   const stats = [
     { value: "20", label: tr("лет работы с 2006 года", "соли фаъолият аз соли 2006", "years of work since 2006") },
