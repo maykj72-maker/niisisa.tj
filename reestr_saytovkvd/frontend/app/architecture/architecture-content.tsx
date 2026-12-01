@@ -23,6 +23,7 @@ import PhotoGallery from "./photo-gallery";
 import { useSiteLanguage } from "./site-language";
 import { motion } from "framer-motion";
 import SiteNavigation from "../site-navigation";
+import CmsAbout from "./cms-about";
 import {
   digitalPhotos,
   engineeringPhotos,
@@ -433,6 +434,7 @@ export default function ArchitecturePage() {
             </div>
           ))}
         </div>
+        <CmsAbout />
         <div className="portal-container portal-history">
           <div className="portal-history__heading">
             <p className="portal-kicker">{copy("leadersKicker")}</p>
