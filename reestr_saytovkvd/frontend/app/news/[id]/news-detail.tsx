@@ -5,12 +5,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowLeft, LoaderCircle } from "lucide-react";
 import "../../architecture/architecture.css";
-import { useSiteLanguage } from "../../architecture/site-language";
+import { setSiteLanguage, useSiteLanguage } from "../../architecture/site-language";
 import "../../architecture/modern-theme.css";
 import { API_BASE } from "../../api-config";
 import SiteNavigation from "../../site-navigation";
 import SiteFooter from "../../site-footer";
-import { formatLongDate } from "../../format-date";
 
 type NewsMedia = {
   src: string;
@@ -36,10 +35,10 @@ type NewsItem = {
 
 const apiBase = API_BASE;
 
-function formatDate(value: string, language: "tg" | "ru" | "en") {
+function formatDate(value: string, language: "tg" | "ru") {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
-  return formatLongDate(date, language);
+  return new Intl.DateTimeFormat(language === "ru" ? "ru-RU" : "tg-TJ", { day: "numeric", month: "long", year: "numeric" }).format(date);
 }
 
 function getReaderId() {
@@ -117,9 +116,13 @@ export default function NewsDetail({ id }: { id: string }) {
     <main className="architecture-site" lang={language}>
       <div className="portal-ribbon">
         <div className="portal-container portal-ribbon__inner">
-          <span>{language === "en" ? "Republic of Tajikistan" : language === "tg" ? "Ҷумҳурии Тоҷикистон" : "Республика Таджикистан"}</span>
+          <span>{language === "ru" ? "Республика Таджикистан" : "Ҷумҳурии Тоҷикистон"}</span>
           <div className="portal-ribbon__actions">
-            <Link href="/news">{language === "en" ? "Back to news" : language === "tg" ? "Бозгашт ба ахбор" : "Назад к новостям"}</Link>
+            <Link href="/news">{language === "ru" ? "Назад к новостям" : "Бозгашт ба ахбор"}</Link>
+            <div className="portal-language-switch" aria-label={language === "ru" ? "Язык сайта" : "Забони сомона"}>
+              <button type="button" aria-pressed={language === "tg"} onClick={() => setSiteLanguage("tg")}>TJ</button>
+              <button type="button" aria-pressed={language === "ru"} onClick={() => setSiteLanguage("ru")}>RU</button>
+            </div>
           </div>
         </div>
       </div>
@@ -128,23 +131,23 @@ export default function NewsDetail({ id }: { id: string }) {
 
       <section className="portal-container portal-news-detail">
         <Link className="portal-news-detail__back" href="/news">
-          <ArrowLeft size={16} /> {language === "en" ? "All news" : language === "tg" ? "Ба ҳамаи хабарҳо" : "Все новости"}
+          <ArrowLeft size={16} /> {language === "ru" ? "Все новости" : "Ба ҳамаи хабарҳо"}
         </Link>
 
         {isLoading ? (
-          <p className="portal-news-detail__state"><LoaderCircle className="portal-news-spin" size={20} /> {language === "en" ? "Loading the news item..." : language === "tg" ? "Хабар бор шуда истодааст..." : "Загрузка новости..."}</p>
+          <p className="portal-news-detail__state"><LoaderCircle className="portal-news-spin" size={20} /> {language === "ru" ? "Загрузка новости..." : "Хабар бор шуда истодааст..."}</p>
         ) : error ? (
           <div className="portal-news-detail__state portal-news-detail__state--error" role="alert">
-            <h1>{language === "en" ? "News item not found" : language === "tg" ? "Хабар ёфт нашуд" : "Новость не найдена"}</h1>
+            <h1>{language === "ru" ? "Новость не найдена" : "Хабар ёфт нашуд"}</h1>
             <p>{error}</p>
           </div>
         ) : news ? (
           <article>
             <div className="portal-news-card__meta">
-              <span>{language !== "tg" ? news.category_ru || news.category : news.category}</span>
+              <span>{language === "ru" ? news.category_ru || news.category : news.category}</span>
               <time dateTime={news.published_at}>{formatDate(news.published_at, language)}</time>
             </div>
-            <h1 className="portal-news-detail__title">{language !== "tg" ? news.title_ru || news.title : news.title}</h1>
+            <h1 className="portal-news-detail__title">{language === "ru" ? news.title_ru || news.title : news.title}</h1>
             {(news.media?.length
               ? news.media
               : (news.images || []).map((src): NewsMedia => ({ src, type: "image" }))).map((media, index) => (
@@ -155,21 +158,21 @@ export default function NewsDetail({ id }: { id: string }) {
                   <Image
                     className="portal-news-detail__image"
                     src={media.src}
-                    alt={media.alt || `${language !== "tg" ? news.title_ru || news.title : news.title} — ${index + 1}`}
+                    alt={media.alt || `${language === "ru" ? news.title_ru || news.title : news.title} — ${index + 1}`}
                     width={1200}
                     height={800}
                     unoptimized
                   />
                 )}
-                {(language !== "tg" ? media.caption_ru || media.caption : media.caption) && (
-                  <figcaption>{language !== "tg" ? media.caption_ru || media.caption : media.caption}</figcaption>
+                {(language === "ru" ? media.caption_ru || media.caption : media.caption) && (
+                  <figcaption>{language === "ru" ? media.caption_ru || media.caption : media.caption}</figcaption>
                 )}
               </figure>
             ))}
-            <div className="portal-news-detail__content">{language !== "tg" ? news.content_ru || news.content : news.content}</div>
+            <div className="portal-news-detail__content">{language === "ru" ? news.content_ru || news.content : news.content}</div>
             <p className="portal-news-detail__readers">
-              <span>{language === "en" ? "Readers" : language === "tg" ? "Хонандагон" : "Читателей"}:</span> {news.view_count ?? 0}
-              {viewError && <small role="status">{language === "en" ? "The counter is temporarily unavailable." : language === "tg" ? "Ҳисобкунаки хонандагон муваққатан дастнорас аст." : "Счётчик временно недоступен."}</small>}
+              <span>{language === "ru" ? "Читателей" : "Хонандагон"}:</span> {news.view_count ?? 0}
+              {viewError && <small role="status">{language === "ru" ? "Счётчик временно недоступен." : "Ҳисобкунаки хонандагон муваққатан дастнорас аст."}</small>}
             </p>
             <p className="portal-news-detail__id">ID: {news.id}</p>
           </article>

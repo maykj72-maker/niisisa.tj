@@ -15,12 +15,6 @@ const nextConfig: NextConfig = {
       { source: "/media/:path*", destination: `${target}/media/:path*` },
     ];
   },
-  // The registry moved from / to /registry; keep old admin deep links working.
-  async redirects() {
-    return [
-      { source: "/", has: [{ type: "query", key: "adminSection", value: "(?<section>.*)" }], destination: "/registry?adminSection=:section", permanent: false },
-    ];
-  },
   partialPrefetching: true,
   turbopack: {
     root: projectRoot,

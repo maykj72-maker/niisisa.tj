@@ -38,14 +38,14 @@ export default function ProjectsPage() {
         <Container className="utility-page__container" maxWidth="lg" sx={{ py: 4 }}>
           <Stack spacing={2.5}>
             <Box className="utility-page__hero">
-              <Typography variant="overline">{tr("Портфолио", "Портфолио", "Portfolio")}</Typography>
+              <Typography variant="overline">{tr("Портфолио", "Портфолио")}</Typography>
               <Typography variant="h3" component="h1" sx={{ fontWeight: 800, fontSize: { xs: 30, md: 40 } }}>
-                {tr("Проекты", "Лоиҳаҳо", "Projects")}
+                {tr("Проекты", "Лоиҳаҳо")}
               </Typography>
             </Box>
             {categories.length > 0 && (
               <Stack direction="row" sx={{ flexWrap: "wrap", gap: 1 }}>
-                <Chip label={tr("Все", "Ҳама", "All")} color={active ? "default" : "primary"} onClick={() => setActive("")} />
+                <Chip label={tr("Все", "Ҳама")} color={active ? "default" : "primary"} onClick={() => setActive("")} />
                 {categories.map((category) => (
                   <Chip
                     key={category.id}
@@ -56,7 +56,7 @@ export default function ProjectsPage() {
                 ))}
               </Stack>
             )}
-            {loaded && visible.length === 0 && <Typography color="text.secondary">{tr("Проектов пока нет.", "Ҳоло лоиҳа нест.", "No projects yet.")}</Typography>}
+            {loaded && visible.length === 0 && <Typography color="text.secondary">{tr("Проектов пока нет.", "Ҳоло лоиҳа нест.")}</Typography>}
             <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, 1fr)", md: "repeat(3, 1fr)" }, gap: 2 }}>
               {visible.map((item) => {
                 const d = item.data;

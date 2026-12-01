@@ -281,12 +281,12 @@ export default function ServicesPage() {
       <Container className="utility-page__container" maxWidth="lg" sx={{ py: 4 }}>
         <Stack spacing={3}>
           <Box className="utility-page__hero">
-            <Typography variant="overline">{tr("Каталог услуг", "Феҳристи хизматрасониҳо", "Service catalogue")}</Typography>
+            <Typography variant="overline">{tr("Каталог услуг", "Феҳристи хизматрасониҳо")}</Typography>
             <Typography variant="h3" component="h1" sx={{ fontWeight: 800, fontSize: { xs: 30, md: 40 } }}>
-              {tr("Услуги и заявки", "Хизматрасониҳо ва дархостҳо", "Services and requests")}
+              {tr("Услуги и заявки", "Хизматрасониҳо ва дархостҳо")}
             </Typography>
             <Typography color="text.secondary" sx={{ mt: 1 }}>
-              {tr("Выберите категорию, укажите задачу и отправьте заявку институту.", "Категорияро интихоб кунед, вазифаро нависед ва дархостро ба пажӯҳишгоҳ фиристед.", "Choose a category, describe the task and send the request to the institute.")}
+              {tr("Выберите категорию, укажите задачу и отправьте заявку институту.", "Категорияро интихоб кунед, вазифаро нависед ва дархостро ба пажӯҳишгоҳ фиристед.")}
             </Typography>
           </Box>
           {error && <Alert severity="error" onClose={() => setError("")}>{error}</Alert>}
@@ -306,7 +306,7 @@ export default function ServicesPage() {
                 <CardContent>
                   <Typography variant="h6" sx={{ fontWeight: 750 }}>{catTitle(category)}</Typography>
                   <Typography color="text.secondary" sx={{ mt: 1 }}>
-                    {tr(serviceInfo[category.id], serviceInfoTg[category.id]) || tr("Услуги и консультации института по этому направлению.", "Хизматрасониҳо ва маслиҳатҳои пажӯҳишгоҳ дар ин самт.", "Institute services and consultations in this area.")}
+                    {tr(serviceInfo[category.id], serviceInfoTg[category.id]) || tr("Услуги и консультации института по этому направлению.", "Хизматрасониҳо ва маслиҳатҳои пажӯҳишгоҳ дар ин самт.")}
                   </Typography>
                 </CardContent>
                 <CardActions sx={{ px: 2, pb: 2 }}>
@@ -317,7 +317,7 @@ export default function ServicesPage() {
                       formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
                     }}
                   >
-                    {tr("Оставить заявку", "Дархост гузоштан", "Submit a request")}
+                    {tr("Оставить заявку", "Дархост гузоштан")}
                   </Button>
                 </CardActions>
                 </Card>
@@ -328,12 +328,12 @@ export default function ServicesPage() {
           {auth?.user.role === "applicant" ? (
             <Card ref={formRef} component="form" onSubmit={submitOrder} sx={{ borderRadius: 3, scrollMarginTop: 24 }}>
               <CardContent>
-                <Typography variant="h5" sx={{ fontWeight: 800, mb: 2 }}>{tr("Заявка на услугу", "Дархост барои хизматрасонӣ", "Service request")}</Typography>
+                <Typography variant="h5" sx={{ fontWeight: 800, mb: 2 }}>{tr("Заявка на услугу", "Дархост барои хизматрасонӣ")}</Typography>
                 <Stack spacing={2}>
                   <TextField
                     select
                     required
-                    label={tr("Категория услуги", "Категорияи хизматрасонӣ", "Service category")}
+                    label={tr("Категория услуги", "Категорияи хизматрасонӣ")}
                     value={form.category}
                     onChange={(event) => setForm((current) => ({ ...current, category: event.target.value }))}
                   >
@@ -341,20 +341,20 @@ export default function ServicesPage() {
                   </TextField>
                   <TextField
                     required
-                    label={tr("Какая услуга вам нужна?", "Кадом хизматрасонӣ ба шумо лозим аст?", "Which service do you need?")}
+                    label={tr("Какая услуга вам нужна?", "Кадом хизматрасонӣ ба шумо лозим аст?")}
                     value={form.serviceName}
                     slotProps={{ htmlInput: { minLength: 3, maxLength: 160 } }}
                     onChange={(event) => setForm((current) => ({ ...current, serviceName: event.target.value }))}
                   />
                   <TextField
                     required
-                    label={tr("Телефон для связи", "Телефон барои тамос", "Contact phone")}
+                    label={tr("Телефон для связи", "Телефон барои тамос")}
                     value={form.phone}
                     slotProps={{ htmlInput: { maxLength: 32, inputMode: "tel", autoComplete: "tel" } }}
                     onChange={(event) => setForm((current) => ({ ...current, phone: event.target.value }))}
                   />
                   <TextField
-                    label={tr("Организация (необязательно)", "Ташкилот (ихтиёрӣ)", "Organisation (optional)")}
+                    label={tr("Организация (необязательно)", "Ташкилот (ихтиёрӣ)")}
                     value={form.organization}
                     slotProps={{ htmlInput: { maxLength: 160 } }}
                     onChange={(event) => setForm((current) => ({ ...current, organization: event.target.value }))}
@@ -362,37 +362,37 @@ export default function ServicesPage() {
                   <TextField
                     multiline
                     minRows={3}
-                    label={tr("Описание задачи", "Шарҳи вазифа", "Task description")}
+                    label={tr("Описание задачи", "Шарҳи вазифа")}
                     value={form.details}
                     slotProps={{ htmlInput: { maxLength: 2000 } }}
                     onChange={(event) => setForm((current) => ({ ...current, details: event.target.value }))}
                   />
                   <Button type="submit" variant="contained" disabled={saving} startIcon={<AssignmentOutlined />}>
-                    {saving ? tr("Отправляем...", "Фиристода истодаем...", "Sending...") : tr("Отправить заявку", "Фиристодани дархост", "Send request")}
+                    {saving ? tr("Отправляем...", "Фиристода истодаем...") : tr("Отправить заявку", "Фиристодани дархост")}
                   </Button>
                 </Stack>
               </CardContent>
             </Card>
           ) : auth?.user.role === "admin" ? (
             <Alert severity="info">
-              {tr("Вы вошли как администратор. Заявки отображаются ниже; подавать заявку можно из кабинета заявителя.", "Шумо ҳамчун маъмур ворид шудаед. Дархостҳо дар поён нишон дода мешаванд; дархост гузоштан аз кабинети довталаб имконпазир аст.", "You are signed in as an administrator. Requests are listed below; requests are submitted from an applicant account.")}
+              {tr("Вы вошли как администратор. Заявки отображаются ниже; подавать заявку можно из кабинета заявителя.", "Шумо ҳамчун маъмур ворид шудаед. Дархостҳо дар поён нишон дода мешаванд; дархост гузоштан аз кабинети довталаб имконпазир аст.")}
             </Alert>
           ) : (
             <Alert
               severity="info"
-              action={<Button component={Link} href="/registry" color="inherit">{tr("Войти / регистрация", "Воридшавӣ / бақайдгирӣ", "Sign in / register")}</Button>}
+              action={<Button component={Link} href="/" color="inherit">{tr("Войти / регистрация", "Воридшавӣ / бақайдгирӣ")}</Button>}
             >
-              {tr("Для отправки и отслеживания заявки войдите в кабинет заявителя.", "Барои фиристодан ва пайгирии дархост ба кабинети довталаб ворид шавед.", "Sign in to your applicant account to submit and track requests.")}
+              {tr("Для отправки и отслеживания заявки войдите в кабинет заявителя.", "Барои фиристодан ва пайгирии дархост ба кабинети довталаб ворид шавед.")}
             </Alert>
           )}
 
           {auth && (
             <Box>
               <Typography variant="h5" sx={{ fontWeight: 800, mb: 2 }}>
-                {auth.user.role === "admin" ? tr("Заявки клиентов", "Дархостҳои муштариён", "Client requests") : tr("Мои заявки", "Дархостҳои ман", "My requests")}
+                {auth.user.role === "admin" ? tr("Заявки клиентов", "Дархостҳои муштариён") : tr("Мои заявки", "Дархостҳои ман")}
               </Typography>
-              {loading ? <Typography color="text.secondary">{tr("Загружаем заявки...", "Дархостҳо бор карда мешаванд...", "Loading requests...")}</Typography> : orders.length === 0 ? (
-                <Card sx={{ borderRadius: 3 }}><CardContent><Typography color="text.secondary">{tr("Заявок пока нет.", "Ҳоло дархост нест.", "No requests yet.")}</Typography></CardContent></Card>
+              {loading ? <Typography color="text.secondary">{tr("Загружаем заявки...", "Дархостҳо бор карда мешаванд...")}</Typography> : orders.length === 0 ? (
+                <Card sx={{ borderRadius: 3 }}><CardContent><Typography color="text.secondary">{tr("Заявок пока нет.", "Ҳоло дархост нест.")}</Typography></CardContent></Card>
               ) : (
                 <Stack spacing={2}>
                   {orders.map((order) => (
@@ -411,15 +411,15 @@ export default function ServicesPage() {
                             label={tr(orderStatuses[order.status], orderStatusesTg[order.status]) || order.status}
                           />
                         </Stack>
-                        <Typography sx={{ mt: 1 }}>{order.details || tr("Описание не указано", "Шарҳ нишон дода нашудааст", "No description given")}</Typography>
+                        <Typography sx={{ mt: 1 }}>{order.details || tr("Описание не указано", "Шарҳ нишон дода нашудааст")}</Typography>
                         {auth.user.role === "admin" && (
                           <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
-                            {tr("Заявитель", "Довталаб", "Applicant")}: {order.customer_name} · {order.phone}{order.organization ? ` · ${order.organization}` : ""}
+                            {tr("Заявитель", "Довталаб")}: {order.customer_name} · {order.phone}{order.organization ? ` · ${order.organization}` : ""}
                           </Typography>
                         )}
                         {order.admin_note && (
                           <Typography variant="body2" sx={{ mt: 1 }}>
-                            {tr("Ответ института", "Ҷавоби пажӯҳишгоҳ", "Institute reply")}: {order.admin_note}
+                            {tr("Ответ института", "Ҷавоби пажӯҳишгоҳ")}: {order.admin_note}
                           </Typography>
                         )}
                         <Typography variant="caption" color="text.secondary" sx={{ display: "block", mt: 1 }}>
@@ -428,7 +428,7 @@ export default function ServicesPage() {
                         {auth.user.role === "admin" && (
                           <Stack spacing={1.5} sx={{ mt: 2 }}>
                             <TextField
-                              label={tr("Ответ / примечание для заявителя", "Ҷавоб / эзоҳ барои довталаб", "Reply / note for the applicant")}
+                              label={tr("Ответ / примечание для заявителя", "Ҷавоб / эзоҳ барои довталаб")}
                               value={adminNotes[order.id] || ""}
                               slotProps={{ htmlInput: { maxLength: 1000 } }}
                               onChange={(event) => setAdminNotes((current) => ({ ...current, [order.id]: event.target.value }))}
@@ -439,7 +439,7 @@ export default function ServicesPage() {
                                   {tr(title, orderStatusesTg[status])}
                                 </Button>
                               ))}
-                              <Button color="error" size="small" onClick={() => void removeOrder(order)}>{tr("Удалить", "Нест кардан", "Delete")}</Button>
+                              <Button color="error" size="small" onClick={() => void removeOrder(order)}>{tr("Удалить", "Нест кардан")}</Button>
                             </Stack>
                           </Stack>
                         )}

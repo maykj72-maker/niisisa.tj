@@ -223,12 +223,12 @@ export default function DocumentsPage() {
       <Container className="utility-page__container" maxWidth="lg" sx={{ py: 4 }}>
         <Stack spacing={2.5}>
           <Box className="utility-page__hero">
-            <Typography variant="overline">{tr("Открытая библиотека", "Китобхонаи кушод", "Open library")}</Typography>
+            <Typography variant="overline">{tr("Открытая библиотека", "Китобхонаи кушод")}</Typography>
             <Typography variant="h3" component="h1" sx={{ fontWeight: 800, fontSize: { xs: 30, md: 40 } }}>
-              {tr("Документы и нормативы", "Ҳуҷҷатҳо ва меъёрҳо", "Documents and standards")}
+              {tr("Документы и нормативы", "Ҳуҷҷатҳо ва меъёрҳо")}
             </Typography>
             <Typography color="text.secondary" sx={{ mt: 1 }}>
-              {tr("Нормативные акты, приказы, методические материалы и формы для скачивания.", "Санадҳои меъёрӣ, фармонҳо, маводҳои методӣ ва шаклҳо барои зеркашӣ.", "Regulations, orders, methodological materials and downloadable forms.")}
+              {tr("Нормативные акты, приказы, методические материалы и формы для скачивания.", "Санадҳои меъёрӣ, фармонҳо, маводҳои методӣ ва шаклҳо барои зеркашӣ.")}
             </Typography>
           </Box>
 
@@ -284,27 +284,27 @@ export default function DocumentsPage() {
           <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
             <TextField
               fullWidth
-              label={tr("Поиск по документам", "Ҷустуҷӯ дар ҳуҷҷатҳо", "Search documents")}
+              label={tr("Поиск по документам", "Ҷустуҷӯ дар ҳуҷҷатҳо")}
               value={search}
               onChange={(event) => setSearch(event.target.value)}
             />
             <TextField
               select
-              label={tr("Категория", "Категория", "Category")}
+              label={tr("Категория", "Категория")}
               value={category}
               sx={{ minWidth: { sm: 270 } }}
               onChange={(event) => setCategory(event.target.value)}
             >
-              <MenuItem value="all">{tr("Все категории", "Ҳамаи категорияҳо", "All categories")}</MenuItem>
+              <MenuItem value="all">{tr("Все категории", "Ҳамаи категорияҳо")}</MenuItem>
               {categories.map((option) => <MenuItem key={option.id} value={option.id}>{tr(option.label, option.tg)}</MenuItem>)}
             </TextField>
           </Stack>
 
-          {loading && <Typography color="text.secondary">{tr("Загружаем документы...", "Ҳуҷҷатҳо бор карда мешаванд...", "Loading documents...")}</Typography>}
+          {loading && <Typography color="text.secondary">{tr("Загружаем документы...", "Ҳуҷҷатҳо бор карда мешаванд...")}</Typography>}
           {!loading && filteredDocuments.length === 0 && (
             <Card sx={{ borderRadius: 3 }}>
               <CardContent>
-                <Typography color="text.secondary">{tr("Документы пока не добавлены или не найдены.", "Ҳуҷҷатҳо ҳоло илова нашудаанд ё ёфт нашуданд.", "No documents have been added yet, or none were found.")}</Typography>
+                <Typography color="text.secondary">{tr("Документы пока не добавлены или не найдены.", "Ҳуҷҷатҳо ҳоло илова нашудаанд ё ёфт нашуданд.")}</Typography>
               </CardContent>
             </Card>
           )}
@@ -340,7 +340,7 @@ export default function DocumentsPage() {
                     variant="contained"
                     startIcon={<Download />}
                   >
-                    {tr("Скачать документ", "Зеркашии ҳуҷҷат", "Download document")}
+                    {tr("Скачать документ", "Зеркашии ҳуҷҷат")}
                   </Button>
                   {auth?.user.role === "admin" && (
                     <Stack direction="row">

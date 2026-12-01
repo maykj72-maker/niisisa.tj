@@ -2,14 +2,13 @@
 
 import { useSyncExternalStore } from "react";
 
-export type SiteLanguage = "tg" | "ru" | "en";
+export type SiteLanguage = "tg" | "ru";
 
 const LANGUAGE_STORAGE_KEY = "niisa_site_language";
 const LANGUAGE_EVENT = "niisa-site-language-change";
 
 function getLanguageSnapshot(): SiteLanguage {
-  const stored = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
-  return stored === "ru" || stored === "en" ? stored : "tg";
+  return window.localStorage.getItem(LANGUAGE_STORAGE_KEY) === "ru" ? "ru" : "tg";
 }
 
 function subscribeToLanguage(listener: () => void) {
