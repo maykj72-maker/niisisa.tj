@@ -42,3 +42,24 @@
 .n-hdr .language-toggle button[aria-pressed="true"] { background: var(--n-gold); color: var(--n-ink); }
 .n-hdr .theme-toggle { min-height: 40px; border-radius: var(--n-radius); border: 1px solid rgb(255 255 255 / 25%); background: transparent; color: #fff; }
 html .n-hdr .theme-toggle, html[data-theme] .n-hdr .theme-toggle { background: transparent; color: #fff; border-color: rgb(255 255 255 / 25%); }
+
+/* Government portal header: white bar, flag stripe, navy text */
+.n-hdr { background: #fff; color: var(--n-navy-900); border-bottom: 1px solid var(--n-line); box-shadow: 0 1px 0 rgb(18 48 79 / 4%); }
+.n-hdr::before { content: ""; display: block; height: 5px; background: var(--n-flag); border-bottom: 1px solid var(--n-line); }
+.n-hdr__brand { color: var(--n-navy-900); }
+.n-hdr__brand small { color: var(--n-muted); }
+.n-hdr__nav a { color: var(--n-navy-900); }
+.n-hdr__nav a:hover { color: var(--n-flag-green); }
+.n-hdr__nav a[aria-current="page"] { color: var(--n-navy-900); border-bottom-color: var(--n-flag-red); }
+.n-hdr__burger { color: var(--n-navy-900); border-color: var(--n-line); }
+.n-hdr__menu { border-top: 1px solid var(--n-line); background: #fff; }
+.n-hdr__menu a { color: var(--n-navy-900); border-bottom-color: var(--n-line); }
+.n-hdr__menu a[aria-current="page"] { color: var(--n-flag-green); }
+.n-hdr .language-toggle, .n-hdr .theme-toggle, html .n-hdr .theme-toggle, html[data-theme] .n-hdr .theme-toggle { border-color: var(--n-line); color: var(--n-navy-900); background: #fff; }
+.n-hdr .language-toggle button { color: var(--n-navy-900); }
+.n-hdr .language-toggle button[aria-pressed="true"] { background: var(--n-navy-900); color: #fff; }
+html[data-theme="dark"] .n-hdr { background: #0c1b2e; color: #fff; }
+html[data-theme="dark"] .n-hdr__brand, html[data-theme="dark"] .n-hdr__nav a, html[data-theme="dark"] .n-hdr__menu a, html[data-theme="dark"] .n-hdr__burger, html[data-theme="dark"] .n-hdr .language-toggle button { color: #fff; }
+html[data-theme="dark"] .n-hdr .language-toggle, html[data-theme="dark"] .n-hdr .theme-toggle { background: transparent; color: #fff; border-color: rgb(255 255 255 / 25%); }
+html[data-theme="dark"] .n-hdr__menu { background: #0c1b2e; }
+html[data-theme="dark"] .n-hdr .language-toggle button[aria-pressed="true"] { background: #fff; color: #0c1b2e; }
