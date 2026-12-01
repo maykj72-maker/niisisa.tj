@@ -7,7 +7,6 @@ import { ArrowUpRight, Eye, FileText, Globe2, ImagePlus, Link2, LoaderCircle, Pl
 import { useSiteLanguage } from "./site-language";
 import { isAllowedMediaUrl, uploadMediaFile } from "../media-upload";
 import { API_BASE } from "../api-config";
-import { formatLongDate } from "../format-date";
 
 type NewsMedia = {
   src: string;
@@ -55,10 +54,14 @@ function getNewsMedia(item: NewsItem): NewsMedia[] {
   return (item.images || []).map((src) => ({ src, type: "image", caption: "", caption_ru: "", alt: "" }));
 }
 
-function formatDate(value: string, language: "tg" | "ru" | "en") {
+function formatDate(value: string, language: "tg" | "ru") {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
-  return formatLongDate(date, language);
+  return new Intl.DateTimeFormat(language === "ru" ? "ru-RU" : "tg-TJ", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(date);
 }
 
 function readAuth(): StoredAuth | null {
@@ -74,7 +77,7 @@ function readAuth(): StoredAuth | null {
   }
 }
 
-export default function NewsFeed({ limit, language }: { limit?: number; language?: "tg" | "ru" | "en" }) {
+export default function NewsFeed({ limit, language }: { limit?: number; language?: "tg" | "ru" }) {
   const siteLanguage = useSiteLanguage();
   const activeLanguage = language ?? siteLanguage;
   const [news, setNews] = useState<NewsItem[]>([]);
@@ -287,13 +290,11 @@ export default function NewsFeed({ limit, language }: { limit?: number; language
       <div className="portal-news-feed__heading">
         <div>
           <span className="portal-news-feed__count">
-            {news.length.toString().padStart(2, "0")} {activeLanguage === "en"
-              ? news.length === 1 ? "news item" : "news items"
-              : activeLanguage === "ru"
+            {news.length.toString().padStart(2, "0")} {activeLanguage === "ru"
               ? news.length === 1 ? "новость" : "новостей"
               : "хабар"}
           </span>
-          <h3>{activeLanguage === "en" ? "Latest news" : activeLanguage === "ru" ? "Последние новости" : "Хабарҳои тоза"}</h3>
+          <h3>{activeLanguage === "ru" ? "Последние новости" : "Хабарҳои тоза"}</h3>
         </div>
         {isAdmin && (
           <button
@@ -460,14 +461,14 @@ export default function NewsFeed({ limit, language }: { limit?: number; language
       )}
 
       {isLoading ? (
-        <div className="portal-news-feed__empty"><LoaderCircle className="portal-news-spin" size={19} /> {activeLanguage === "en" ? "Loading news..." : activeLanguage === "ru" ? "Загрузка новостей..." : "Ахбор бор шуда истодааст..."}</div>
+        <div className="portal-news-feed__empty"><LoaderCircle className="portal-news-spin" size={19} /> {activeLanguage === "ru" ? "Загрузка новостей..." : "Ахбор бор шуда истодааст..."}</div>
       ) : news.length === 0 && !error ? (
-        <div className="portal-news-feed__empty"><FileText size={22} /> {activeLanguage === "en" ? "No news yet." : activeLanguage === "ru" ? "Новостей пока нет." : "Ҳоло хабар нашр нашудааст."}</div>
+        <div className="portal-news-feed__empty"><FileText size={22} /> {activeLanguage === "ru" ? "Новостей пока нет." : "Ҳоло хабар нашр нашудааст."}</div>
       ) : (
         <div
           className="portal-news-list"
           tabIndex={0}
-          aria-label={activeLanguage === "en" ? "List of latest news" : activeLanguage === "ru" ? "Список последних новостей" : "Рӯйхати хабарҳои тоза"}
+          aria-label={activeLanguage === "ru" ? "Список последних новостей" : "Рӯйхати хабарҳои тоза"}
         >
           {news.slice(0, limit).map((item) => {
             const media = getNewsMedia(item);
@@ -522,7 +523,7 @@ export default function NewsFeed({ limit, language }: { limit?: number; language
                   {isExpanded ? activeLanguage === "ru" ? "Свернуть" : "Пӯшидан" : activeLanguage === "ru" ? "Подробнее" : "Муфассал"}
                 </button>
               )}
-              <p className="portal-news-card__readers"><Eye size={14} /> {activeLanguage === "en" ? "Readers" : activeLanguage === "ru" ? "Читателей" : "Хонандагон"}: {item.view_count ?? 0}</p>
+              <p className="portal-news-card__readers"><Eye size={14} /> {activeLanguage === "ru" ? "Читателей" : "Хонандагон"}: {item.view_count ?? 0}</p>
               {isAdmin && (
                 <div className="portal-news-card__admin-actions">
                   <button type="button" onClick={() => handleEdit(item)}>{activeLanguage === "ru" ? "Изменить" : "Таҳрир"}</button>
@@ -540,7 +541,7 @@ export default function NewsFeed({ limit, language }: { limit?: number; language
 
       {limit && news.length > limit && (
         <Link className="portal-news-feed__source" href="/news">
-          {activeLanguage === "en" ? "All news" : activeLanguage === "ru" ? "Все новости" : "Ҳамаи хабарҳо"} <ArrowUpRight size={15} />
+          {activeLanguage === "ru" ? "Все новости" : "Ҳамаи хабарҳо"} <ArrowUpRight size={15} />
         </Link>
       )}
 
@@ -550,7 +551,7 @@ export default function NewsFeed({ limit, language }: { limit?: number; language
         target="_blank"
         rel="noreferrer"
       >
-        {activeLanguage === "en" ? "Official information of the Committee for Architecture and Construction" : activeLanguage === "ru" ? "Официальная информация Комитета по архитектуре и строительству" : "Маълумоти расмии Кумитаи меъморӣ ва сохтмон"} <ArrowUpRight size={15} />
+        {activeLanguage === "ru" ? "Официальная информация Комитета по архитектуре и строительству" : "Маълумоти расмии Кумитаи меъморӣ ва сохтмон"} <ArrowUpRight size={15} />
       </a>
     </div>
   );

@@ -389,11 +389,11 @@ function MediaSourceEditor({
 }: {
   value: string;
   mediaType: unknown;
-  language: "tg" | "ru" | "en";
+  language: "tg" | "ru";
   onChange: (source: string, type?: "image" | "video") => void;
   onUploadChange: (pending: boolean) => void;
 }) {
-  const isRussian = language !== "tg";
+  const isRussian = language === "ru";
   const [mode, setMode] = useState<"web" | "device">(
     value.startsWith("http://") || value.startsWith("https://") || !value ? "web" : "device",
   );
@@ -484,7 +484,7 @@ function hasInvalidMediaSource(items: ContentItem[]): boolean {
 function renderFields(
   value: Record<string, unknown>,
   update: (path: string[], next: string | boolean) => void,
-  language: "tg" | "ru" | "en",
+  language: "tg" | "ru",
   onUploadChange: (pending: boolean) => void,
   path: string[] = [],
 ): ReactNode {
@@ -496,7 +496,7 @@ function renderFields(
         <FormControlLabel
           key={fieldKey}
           control={<Checkbox checked={fieldValue} onChange={(event) => update(fieldPath, event.target.checked)} />}
-          label={(language !== "tg" ? russianFieldLabels[key] : undefined) || key}
+          label={(language === "ru" ? russianFieldLabels[key] : undefined) || key}
         />
       );
     }
@@ -508,14 +508,14 @@ function renderFields(
           <TextField
             select
             key={fieldKey}
-            label={(language !== "tg" ? russianFieldLabels[key] : undefined) || fieldLabels[key]}
+            label={(language === "ru" ? russianFieldLabels[key] : undefined) || fieldLabels[key]}
             value={fieldValue}
             onChange={(event) => update(fieldPath, event.target.value)}
             fullWidth
             size="small"
           >
-            <MenuItem value="image">{language !== "tg" ? "Изображение" : "Акс"}</MenuItem>
-            <MenuItem value="video">{language !== "tg" ? "Видео со звуком" : "Видео бо садо"}</MenuItem>
+            <MenuItem value="image">{language === "ru" ? "Изображение" : "Акс"}</MenuItem>
+            <MenuItem value="video">{language === "ru" ? "Видео со звуком" : "Видео бо садо"}</MenuItem>
           </TextField>
         );
       }
@@ -538,7 +538,7 @@ function renderFields(
       return (
         <Box key={fieldKey} sx={{ gridColumn: isLong ? "1 / -1" : undefined }}>
           <TextField
-            label={(language !== "tg" ? russianFieldLabels[key] : undefined) || fieldLabels[key] || key}
+            label={(language === "ru" ? russianFieldLabels[key] : undefined) || fieldLabels[key] || key}
             value={fieldValue}
             onChange={(event) => update(fieldPath, event.target.value)}
             multiline={isLong}
@@ -571,7 +571,7 @@ export default function SiteContentManager({
   onSaved,
 }: {
   content: Record<string, unknown[]>;
-  language: "tg" | "ru" | "en";
+  language: "tg" | "ru";
   onSaved: (section: string, items: ContentItem[]) => void;
 }) {
   const auth = useSyncExternalStore(subscribeToAdminAuth, getAdminAuth, () => null);
@@ -585,7 +585,7 @@ export default function SiteContentManager({
   const [notice, setNotice] = useState("");
 
   const sections = Object.entries(sectionLabels);
-  const sectionKey = language !== "tg" ? `${section}Ru` : section;
+  const sectionKey = language === "ru" ? `${section}Ru` : section;
   const sourceItems = ((content[sectionKey] || []) as ContentItem[]).map(addMediaFields);
   const drafts = draftsBySection[sectionKey] ?? sourceItems;
   const setDrafts = (update: (current: ContentItem[]) => ContentItem[]) => {
@@ -606,7 +606,7 @@ export default function SiteContentManager({
 
   const saveSection = async () => {
     if (hasInvalidMediaSource(drafts)) {
-      setError(language !== "tg"
+      setError(language === "ru"
         ? "Укажите действительную ссылку http(s) или выберите файл с устройства."
         : "Суроғаи дурусти http(s)-ро ворид кунед ё файлро аз дастгоҳ интихоб намоед.");
       return;
@@ -635,10 +635,10 @@ export default function SiteContentManager({
       }
       onSaved(sectionKey, drafts);
       setDraftsBySection((current) => ({ ...current, [sectionKey]: drafts }));
-      setNotice(language !== "tg" ? "Изменения сохранены и опубликованы на сайте." : "Тағйирот сабт шуд ва дар сомона нашр гардид.");
+      setNotice(language === "ru" ? "Изменения сохранены и опубликованы на сайте." : "Тағйирот сабт шуд ва дар сомона нашр гардид.");
     } catch (saveError) {
       console.error(saveError);
-      setError(saveError instanceof Error ? saveError.message : language !== "tg" ? "Не удалось сохранить содержимое." : "Содержимое не удалось сохранить");
+      setError(saveError instanceof Error ? saveError.message : language === "ru" ? "Не удалось сохранить содержимое." : "Содержимое не удалось сохранить");
     } finally {
       setSaving(false);
     }
@@ -648,12 +648,12 @@ export default function SiteContentManager({
     <Paper className="portal-content-manager">
       <Stack direction={{ xs: "column", sm: "row" }} sx={{ justifyContent: "space-between", alignItems: { xs: "stretch", sm: "center" }, gap: 2 }}>
         <Box>
-          <Typography variant="overline">{language !== "tg" ? "ПАНЕЛЬ АДМИНИСТРАТОРА" : "ПАНЕЛЬ АДМИНИСТРАТОР"}</Typography>
-          <Typography variant="h6">{language !== "tg" ? "Управление содержимым сайта" : "Идоракунии ҳамаи маълумоти сомона"}</Typography>
-          <Typography variant="body2">{language !== "tg" ? "Редактируйте тексты, руководителей, направления, услуги, галереи и контакты." : "Роҳбарон, самтҳо, хизматрасониҳо, галереяҳо ва маълумоти бахшҳоро таҳрир кунед."}</Typography>
+          <Typography variant="overline">{language === "ru" ? "ПАНЕЛЬ АДМИНИСТРАТОРА" : "ПАНЕЛЬ АДМИНИСТРАТОР"}</Typography>
+          <Typography variant="h6">{language === "ru" ? "Управление содержимым сайта" : "Идоракунии ҳамаи маълумоти сомона"}</Typography>
+          <Typography variant="body2">{language === "ru" ? "Редактируйте тексты, руководителей, направления, услуги, галереи и контакты." : "Роҳбарон, самтҳо, хизматрасониҳо, галереяҳо ва маълумоти бахшҳоро таҳрир кунед."}</Typography>
         </Box>
         <Button variant="contained" onClick={() => setShowManager((value) => !value)}>
-          {showManager ? language !== "tg" ? "Закрыть" : "Пӯшидан" : language !== "tg" ? "Управление содержимым" : "Идоракунии муҳтаво"}
+          {showManager ? language === "ru" ? "Закрыть" : "Пӯшидан" : language === "ru" ? "Управление содержимым" : "Идоракунии муҳтаво"}
         </Button>
       </Stack>
 
@@ -663,7 +663,7 @@ export default function SiteContentManager({
           {notice && <Alert severity="success" sx={{ mb: 2 }}>{notice}</Alert>}
           <TextField
             select
-            label={language !== "tg" ? "Раздел сайта" : "Бахши сомона"}
+            label={language === "ru" ? "Раздел сайта" : "Бахши сомона"}
             value={section}
             onChange={(event) => setSection(event.target.value)}
             fullWidth
@@ -671,14 +671,14 @@ export default function SiteContentManager({
           >
             {sections.map(([key, label]) => (
               <MenuItem key={key} value={key}>
-                {language !== "tg" ? russianSectionLabels[key] : label} ({(content[language !== "tg" ? `${key}Ru` : key] || []).length})
+                {language === "ru" ? russianSectionLabels[key] : label} ({(content[language === "ru" ? `${key}Ru` : key] || []).length})
               </MenuItem>
             ))}
           </TextField>
 
           {section === "services" && (
             <Alert severity="info" sx={{ mb: 2, borderRadius: 2 }}>
-              {language !== "tg"
+              {language === "ru"
                 ? "Управляйте карточками услуг института: названием, описанием, значком и ссылкой. Сохранённые изменения сразу отображаются в разделе «Услуги» на сайте."
                 : "Карточкаҳои хизматрасонии пажӯҳишгоҳро идора кунед: ном, тавсиф, нишона ва истинодро тағйир диҳед. Баъди сабт хизматрасониҳо дар бахши «Хизматрасониҳо»-и сомона намоён мешаванд."}
             </Alert>
@@ -688,7 +688,7 @@ export default function SiteContentManager({
             {drafts.map((item, index) => (
               <Paper className="portal-content-manager__item" key={`${section}-${index}`}>
                 <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", mb: 1.5 }}>
-                  <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>{language !== "tg" ? `Элемент ${index + 1}` : `Элемент ${index + 1}`}</Typography>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 800 }}>{language === "ru" ? `Элемент ${index + 1}` : `Элемент ${index + 1}`}</Typography>
                   <Stack direction="row" spacing={0.5}>
                     <Button
                       aria-label="Ба боло кӯчондан"
@@ -713,7 +713,7 @@ export default function SiteContentManager({
                       disabled={(section === "siteCopy" || section === "contactInfo") && drafts.length === 1}
                       onClick={() => setDrafts((current) => current.filter((_, itemIndex) => itemIndex !== index))}
                     >
-                      {language !== "tg" ? "Удалить" : "Нест кардан"}
+                      {language === "ru" ? "Удалить" : "Нест кардан"}
                     </Button>
                   </Stack>
                 </Stack>
@@ -725,7 +725,7 @@ export default function SiteContentManager({
                     minRows={2}
                     fullWidth
                     size="small"
-                    label={language !== "tg" ? "Текст" : "Матн"}
+                    label={language === "ru" ? "Текст" : "Матн"}
                   />
                 ) : (
                   <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))" }, gap: 1.5 }}>
@@ -740,7 +740,7 @@ export default function SiteContentManager({
               </Paper>
             ))}
             {drafts.length === 0 && (
-              <Alert severity="info">{language !== "tg" ? "В этом разделе пока нет данных." : "Дар ин бахш ҳоло маълумот нест."}</Alert>
+              <Alert severity="info">{language === "ru" ? "В этом разделе пока нет данных." : "Дар ин бахш ҳоло маълумот нест."}</Alert>
             )}
           </Stack>
 
@@ -751,13 +751,13 @@ export default function SiteContentManager({
                 startIcon={<EditOutlined />}
                 onClick={() => setDrafts((current) => [...current, createItem(section, current.length)])}
               >
-                {language !== "tg" ? "Добавить элемент" : "Илова кардани элемент"}
+                {language === "ru" ? "Добавить элемент" : "Илова кардани элемент"}
               </Button>
             )}
             <Button variant="contained" startIcon={<SaveOutlined />} onClick={() => void saveSection()} disabled={saving || pendingUploads > 0}>
               {pendingUploads > 0
-                ? language !== "tg" ? "Загрузка файла..." : "Файл бор шуда истодааст..."
-                : saving ? language !== "tg" ? "Сохранение..." : "Сабт шуда истодааст..." : language !== "tg" ? "Сохранить и опубликовать" : "Сабт ва нашр"}
+                ? language === "ru" ? "Загрузка файла..." : "Файл бор шуда истодааст..."
+                : saving ? language === "ru" ? "Сохранение..." : "Сабт шуда истодааст..." : language === "ru" ? "Сохранить и опубликовать" : "Сабт ва нашр"}
             </Button>
           </Stack>
         </Box>

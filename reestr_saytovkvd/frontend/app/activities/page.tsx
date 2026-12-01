@@ -111,12 +111,12 @@ export default function ActivitiesPage() {
         <Container className="utility-page__container" maxWidth="lg" sx={{ py: 4 }}>
           <Stack spacing={2.5}>
             <Box className="utility-page__hero">
-              <Typography variant="overline">{tr("ГУП НИИСА", "КВД ПИСМ", "NIISA")}</Typography>
+              <Typography variant="overline">{tr("ГУП НИИСА", "КВД ПИСМ")}</Typography>
               <Typography variant="h3" component="h1" sx={{ fontWeight: 800, fontSize: { xs: 30, md: 40 } }}>
-                {tr("Наша деятельность", "Фаъолияти мо", "Our activities")}
+                {tr("Наша деятельность", "Фаъолияти мо")}
               </Typography>
               <Typography color="text.secondary" sx={{ mt: 1 }}>
-                {tr("Отделы, лаборатории и центры института и их руководители.", "Шӯъбаҳо, озмоишгоҳ ва марказҳои пажӯҳишгоҳ ва роҳбарони онҳо.", "Departments, laboratories and centres of the institute and their heads.")}
+                {tr("Отделы, лаборатории и центры института и их руководители.", "Шӯъбаҳо, озмоишгоҳ ва марказҳои пажӯҳишгоҳ ва роҳбарони онҳо.")}
               </Typography>
             </Box>
             {error && <Alert severity="error" onClose={() => setError("")}>{error}</Alert>}
@@ -127,10 +127,10 @@ export default function ActivitiesPage() {
               <Table>
                 <TableHead>
                   <TableRow>
-                    <TableCell width={80}>{tr("Порядок", "Тартиб", "Order")}</TableCell>
-                    <TableCell>{tr("Название", "Ном", "Title")}</TableCell>
-                    <TableCell>{tr("Руководитель", "Роҳбар", "Head")}</TableCell>
-                    <TableCell>{tr("Статус", "Ҳолат", "Status")}</TableCell>
+                    <TableCell width={80}>{tr("Порядок", "Тартиб")}</TableCell>
+                    <TableCell>{tr("Название", "Ном")}</TableCell>
+                    <TableCell>{tr("Руководитель", "Роҳбар")}</TableCell>
+                    <TableCell>{tr("Статус", "Ҳолат")}</TableCell>
                     {isAdmin && <TableCell align="right">Действия</TableCell>}
                   </TableRow>
                 </TableHead>
@@ -140,7 +140,7 @@ export default function ActivitiesPage() {
                       <TableCell>{item.position}</TableCell>
                       <TableCell sx={{ fontWeight: 600 }}>{item.title}</TableCell>
                       <TableCell>{item.head || "—"}</TableCell>
-                      <TableCell><Chip size="small" color={item.active ? "success" : "default"} label={item.active ? tr("Активно", "Фаъол", "Active") : tr("Скрыто", "Пинҳон", "Hidden")} /></TableCell>
+                      <TableCell><Chip size="small" color={item.active ? "success" : "default"} label={item.active ? tr("Активно", "Фаъол") : tr("Скрыто", "Пинҳон")} /></TableCell>
                       {isAdmin && (
                         <TableCell align="right">
                           <Button size="small" startIcon={<EditOutlined />} onClick={() => openEditor(item)}>Изменить</Button>
@@ -149,7 +149,7 @@ export default function ActivitiesPage() {
                       )}
                     </TableRow>
                   ))}
-                  {items.length === 0 && <TableRow><TableCell colSpan={5} align="center">{tr("Записей нет", "Сабтҳо нест", "No records")}</TableCell></TableRow>}
+                  {items.length === 0 && <TableRow><TableCell colSpan={5} align="center">{tr("Записей нет", "Сабтҳо нест")}</TableCell></TableRow>}
                 </TableBody>
               </Table>
             </TableContainer>

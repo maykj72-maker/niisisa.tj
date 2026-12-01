@@ -1,82 +1,56 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { ArrowUpRight, BookOpenText, Building2, ClipboardList, Landmark, Newspaper, Package } from "lucide-react";
+import type { ReactNode } from "react";
+import CompanyIdentity from "./company-identity";
 import NotificationBell from "./notification-bell";
 import ThemeToggle from "./theme-toggle";
 import LanguageToggle from "./language-toggle";
 import { useTr } from "./i18n";
 
 const links = [
-  { href: "/architecture", ru: "Об институте", tg: "Дар бораи пажӯҳишгоҳ", en: "About" },
-  { href: "/services", ru: "Услуги", tg: "Хизматрасониҳо", en: "Services" },
-  { href: "/activities", ru: "Деятельность", tg: "Фаъолият", en: "Activities" },
-  { href: "/documents", ru: "Документы", tg: "Ҳуҷҷатҳо", en: "Documents" },
-  { href: "/goods", ru: "Товары", tg: "Молҳо", en: "Goods" },
-  { href: "/news", ru: "Новости", tg: "Ахбор", en: "News" },
-  { href: "/registry", ru: "Реестр сертификатов", tg: "Феҳристи сертификатҳо", en: "Certificate registry" },
+  { href: "/", ru: "Реестр сертификатов", tg: "Феҳристи сертификатҳо", icon: ClipboardList },
+  { href: "/services", ru: "Услуги", tg: "Хизматрасониҳо", icon: Building2 },
+  { href: "/documents", ru: "Документы", tg: "Ҳуҷҷатҳо", icon: BookOpenText },
+  { href: "/goods", ru: "Товары", tg: "Молҳо", icon: Package },
+  { href: "/news", ru: "Новости", tg: "Ахбор", icon: Newspaper },
+  { href: "/activities", ru: "Наша деятельность", tg: "Фаъолият", icon: Building2 },
+  { href: "/architecture", ru: "Институт", tg: "Пажӯҳишгоҳ", icon: Landmark },
 ];
 
 export default function SiteNavigation({ rightContent }: { rightContent?: ReactNode }) {
   const pathname = usePathname();
   const tr = useTr();
-  const [openPath, setOpenPath] = useState<string | null>(null);
-  const open = openPath === pathname;
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpenPath(null);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
 
   return (
-    <header className="n-hdr">
-      <div className="n-hdr__bar">
-        <Link className="n-hdr__brand" href="/" aria-label={tr("На главную", "Ба саҳифаи асосӣ", "Home")}>
-          <Image src="/company-logo.jpg" alt="" width={44} height={44} priority />
-          <span>
-            <strong>{tr("НИИ «Строительство и архитектура»", "Пажӯҳишгоҳи «Сохтмон ва меъморӣ»", "Institute of Construction and Architecture")}</strong>
-            <small>{tr("Республика Таджикистан", "Ҷумҳурии Тоҷикистон", "Republic of Tajikistan")}</small>
-          </span>
+    <header className={`unified-site-header${rightContent ? " unified-site-header--with-actions" : ""}`}>
+      <div className="unified-site-header__inner">
+        <Link className="unified-site-header__brand" href="/" aria-label={tr("К реестру сертификатов", "Ба феҳристи сертификатҳо")}>
+          <CompanyIdentity className="unified-site-header__identity" />
         </Link>
-        <nav className="n-hdr__nav" aria-label={tr("Навигация по сайту", "Навигатсия дар сомона", "Site navigation")}>
-          {links.map(({ href, ru, tg, en }) => (
-            <Link key={href} href={href} aria-current={pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined}>
-              {tr(ru, tg, en)}
+        <nav className="unified-site-nav" aria-label={tr("Навигация по сайту", "Навигатсия дар сомона")}>
+          {links.map(({ href, ru, tg, icon: Icon }) => (
+            <Link
+              key={href}
+              className="unified-site-nav__link"
+              href={href}
+              aria-current={pathname === href || (href !== "/" && pathname.startsWith(`${href}/`)) ? "page" : undefined}
+            >
+              <Icon size={16} aria-hidden="true" />
+              <span>{tr(ru, tg)}</span>
+              {href === "/architecture" && <ArrowUpRight className="unified-site-nav__external" size={13} aria-hidden="true" />}
             </Link>
           ))}
         </nav>
-        <div className="n-hdr__actions">
+        <div className="unified-site-header__actions">
           <NotificationBell />
           <LanguageToggle />
           <ThemeToggle />
           {rightContent}
-          <button
-            className="n-hdr__burger"
-            type="button"
-            aria-expanded={open}
-            aria-controls="n-hdr-menu"
-            aria-label={open ? tr("Закрыть меню", "Пӯшидани меню", "Close menu") : tr("Открыть меню", "Кушодани меню", "Open menu")}
-            onClick={() => setOpenPath(open ? null : pathname)}
-          >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
         </div>
       </div>
-      {open && (
-        <nav id="n-hdr-menu" className="n-hdr__menu" aria-label={tr("Меню", "Меню", "Menu")}>
-          {links.map(({ href, ru, tg, en }) => (
-            <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>
-              {tr(ru, tg, en)}
-            </Link>
-          ))}
-          <Link href="/contact">{tr("Контакты", "Тамос", "Contact")}</Link>
-        </nav>
-      )}
     </header>
   );
 }
