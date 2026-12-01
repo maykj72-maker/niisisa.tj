@@ -34,3 +34,13 @@ html[data-theme="dark"] .utility-page .MuiCard-root { background: var(--n-navy-8
 
 .unified-site-footer { background: var(--n-navy-900); color: rgb(255 255 255 / 80%); border-top: 3px solid var(--n-gold); }
 .unified-site-footer a, .unified-site-footer strong { color: #fff; }
+
+/* Government portal look for inner pages */
+.utility-page .utility-page__hero { background: #fff; border: 1px solid var(--n-line); border-left: 5px solid var(--n-flag-green); border-radius: 4px; }
+.utility-page .utility-page__hero .MuiTypography-overline { color: var(--n-flag-green); }
+.utility-page .utility-page__hero .MuiTypography-h3, .utility-page .utility-page__hero h1 { color: var(--n-navy-900); }
+.utility-page .utility-page__hero .MuiTypography-body1 { color: #3e4f63; }
+.utility-page .MuiCard-root:hover { border-color: var(--n-flag-green); }
+.unified-site-footer { border-top: 5px solid var(--n-flag-green); }
+html[data-theme="dark"] .utility-page .utility-page__hero { background: #0f2238; }
+html[data-theme="dark"] .utility-page .utility-page__hero h1, html[data-theme="dark"] .utility-page .utility-page__hero .MuiTypography-h3 { color: #fff; }
