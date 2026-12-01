@@ -10,6 +10,7 @@ import "../../architecture/modern-theme.css";
 import { API_BASE } from "../../api-config";
 import SiteNavigation from "../../site-navigation";
 import SiteFooter from "../../site-footer";
+import { formatLongDate } from "../../format-date";
 
 type NewsMedia = {
   src: string;
@@ -38,7 +39,7 @@ const apiBase = API_BASE;
 function formatDate(value: string, language: "tg" | "ru" | "en") {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
-  return new Intl.DateTimeFormat(language === "en" ? "en-GB" : language === "tg" ? "tg-TJ" : "ru-RU", { day: "numeric", month: "long", year: "numeric" }).format(date);
+  return formatLongDate(date, language);
 }
 
 function getReaderId() {
