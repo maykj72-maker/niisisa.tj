@@ -23,6 +23,7 @@ import PhotoGallery from "./photo-gallery";
 import { useSiteLanguage } from "./site-language";
 import { motion } from "framer-motion";
 import SiteNavigation from "../site-navigation";
+import CmsAbout from "./cms-about";
 import {
   digitalPhotos,
   engineeringPhotos,
@@ -259,7 +260,7 @@ const contactIcons: Record<string, typeof Mail> = { Phone, Mail, Landmark };
 
 export default function ArchitecturePage() {
   useEffect(() => {
-    const header = document.querySelector(".unified-site-header") as HTMLElement | null;
+    const header = document.querySelector(".n-hdr") as HTMLElement | null;
     if (!header) return;
     const set = () => document.documentElement.style.setProperty("--site-header-h", `${header.offsetHeight}px`);
     set();
@@ -393,13 +394,13 @@ export default function ArchitecturePage() {
         </div>
       </section>
 
-      <section className="portal-quick-links" aria-label={language !== "tg" ? "Основные направления" : "Самтҳои асосӣ"}>
+      <section className="portal-quick-links" aria-label={language === "en" ? "Main areas" : language === "tg" ? "Самтҳои асосӣ" : "Основные направления"}>
         <div className="portal-container portal-quick-links__inner">
           {[
-            { href: "#areas", icon: Ruler, title: language !== "tg" ? "Архитектура и строительство" : "Меъморӣ ва сохтмон" },
-            { href: "#laboratory", icon: FlaskConical, title: language !== "tg" ? "Испытания и лаборатория" : "Озмоиш ва озмоишгоҳ" },
-            { href: "#standards", icon: BookOpenCheck, title: language !== "tg" ? "Научные исследования" : "Таҳқиқоти илмӣ" },
-            { href: "#digital", icon: Monitor, title: language !== "tg" ? "Цифровые технологии" : "Технологияҳои рақамӣ" },
+            { href: "#areas", icon: Ruler, title: language === "en" ? "Architecture and construction" : language === "tg" ? "Меъморӣ ва сохтмон" : "Архитектура и строительство" },
+            { href: "#laboratory", icon: FlaskConical, title: language === "en" ? "Testing and laboratory" : language === "tg" ? "Озмоиш ва озмоишгоҳ" : "Испытания и лаборатория" },
+            { href: "#standards", icon: BookOpenCheck, title: language === "en" ? "Scientific research" : language === "tg" ? "Таҳқиқоти илмӣ" : "Научные исследования" },
+            { href: "#digital", icon: Monitor, title: language === "en" ? "Digital technologies" : language === "tg" ? "Технологияҳои рақамӣ" : "Цифровые технологии" },
           ].map(({ href, icon: Icon, title }) => (
             <Link className="portal-quick-link" href={href} key={href}>
               <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
@@ -421,11 +422,11 @@ export default function ArchitecturePage() {
             <p>{copy("aboutParagraph2")}</p>
           </div>
         </div>
-        <div className="portal-container portal-institute-facts" aria-label={language !== "tg" ? "Факты об институте" : "Маълумот дар бораи пажӯҳишгоҳ"}>
+        <div className="portal-container portal-institute-facts" aria-label={language === "en" ? "Institute facts" : language === "tg" ? "Маълумот дар бораи пажӯҳишгоҳ" : "Факты об институте"}>
           {[
-            { value: "20", label: language !== "tg" ? "лет научной работы" : "соли фаъолияти илмӣ" },
-            { value: "199+", label: language !== "tg" ? "строительных нормативных документов" : "ҳуҷҷати меъёрии сохтмонӣ" },
-            { value: "2014", label: language !== "tg" ? "год начала курсов повышения квалификации" : "оғози курсҳои такмили ихтисос" },
+            { value: "20", label: language === "en" ? "years of scientific work" : language === "tg" ? "соли фаъолияти илмӣ" : "лет научной работы" },
+            { value: "199+", label: language === "en" ? "construction regulatory documents" : language === "tg" ? "ҳуҷҷати меъёрии сохтмонӣ" : "строительных нормативных документов" },
+            { value: "2014", label: language === "en" ? "year professional training courses began" : language === "tg" ? "оғози курсҳои такмили ихтисос" : "год начала курсов повышения квалификации" },
           ].map((fact) => (
             <div className="portal-institute-fact" key={fact.value}>
               <strong>{fact.value}</strong>
@@ -433,6 +434,7 @@ export default function ArchitecturePage() {
             </div>
           ))}
         </div>
+        <CmsAbout />
         <div className="portal-container portal-history">
           <div className="portal-history__heading">
             <p className="portal-kicker">{copy("leadersKicker")}</p>

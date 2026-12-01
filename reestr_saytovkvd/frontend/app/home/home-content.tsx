@@ -10,6 +10,8 @@ import { API_BASE } from "../api-config";
 import { useTr } from "../i18n";
 import { useSiteLanguage } from "../architecture/site-language";
 import { leaders } from "../architecture/organization-data";
+import HomeCmsSections, { SlideDots, useHomeSlides } from "./home-cms";
+import { cmsText } from "../cms";
 import "./home.css";
 
 type NewsItem = { id: string; title: string; title_ru?: string | null; category: string; category_ru?: string | null; published_at: string };
@@ -35,6 +37,7 @@ export default function HomeContent() {
   const tr = useTr();
   const language = useSiteLanguage();
   const [news, setNews] = useState<NewsItem[]>([]);
+  const { slides, slide, index: slideIndex, setIndex: setSlideIndex } = useHomeSlides();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -61,25 +64,47 @@ export default function HomeContent() {
       <SiteNavigation />
       <main>
         <section className="home-hero" aria-labelledby="home-title">
-          <Image className="home-hero__image" src="/company/page-06-image-02.webp" alt="" fill priority sizes="100vw" />
+          {slide?.data.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="home-hero__image" src={slide.data.image} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+          ) : (
+            <Image className="home-hero__image" src="/company/page-06-image-02.webp" alt="" fill priority sizes="100vw" />
+          )}
           <div className="home-hero__shade" />
           <div className="home-wrap home-hero__inner">
-            <p className="home-kicker">{tr("Основан 4 июля 2006 года", "Таъсис ёфтааст 4 июли соли 2006", "Founded 4 July 2006")}</p>
-            <h1 id="home-title">
-              {tr("Наука и проектирование для", "Илм ва лоиҳакашӣ барои сохтмони", "Science and design for")}{" "}
-              <em>{tr("безопасного строительства", "бехатар", "safe construction")}</em>
-            </h1>
-            <p className="home-hero__lead">
-              {tr(
-                "Государственное унитарное предприятие «Научно-исследовательский институт «Строительство и архитектура»»: архитектура, строительство, исследования и проектирование.",
-                "Корхонаи воҳиди давлатии «Пажӯҳишгоҳи илмию тадқиқотии «Сохтмон ва меъморӣ»» дар соҳаи меъморӣ, сохтмон, таҳқиқоти илмӣ ва лоиҳакашӣ фаъолият мекунад.",
-                "A state unitary enterprise working in architecture, construction, scientific research and design in the Republic of Tajikistan.",
-              )}
-            </p>
-            <div className="home-hero__actions">
-              <Link className="home-btn home-btn--gold" href="/services">{tr("Услуги", "Хизматрасониҳо", "Services")} <ArrowRight size={17} aria-hidden="true" /></Link>
-              <Link className="home-btn home-btn--ghost" href="/registry">{tr("Проверить сертификат", "Санҷидани сертификат", "Verify a certificate")}</Link>
-            </div>
+            {slide ? (
+              <>
+                <h1 id="home-title">{cmsText(slide.data, "title", language)}</h1>
+                {cmsText(slide.data, "subtitle", language) && <p className="home-hero__lead">{cmsText(slide.data, "subtitle", language)}</p>}
+                {slide.data.link && (
+                  <div className="home-hero__actions">
+                    {/^https?:\/\//.test(slide.data.link)
+                      ? <a className="home-btn home-btn--gold" href={slide.data.link} target="_blank" rel="noopener noreferrer">{tr("Подробнее", "Муфассал", "Learn more")} <ArrowRight size={17} aria-hidden="true" /></a>
+                      : <Link className="home-btn home-btn--gold" href={slide.data.link}>{tr("Подробнее", "Муфассал", "Learn more")} <ArrowRight size={17} aria-hidden="true" /></Link>}
+                  </div>
+                )}
+                <SlideDots count={slides.length} index={slideIndex % slides.length} onSelect={setSlideIndex} />
+              </>
+            ) : (
+              <>
+                <p className="home-kicker">{tr("Основан 4 июля 2006 года", "Таъсис ёфтааст 4 июли соли 2006", "Founded 4 July 2006")}</p>
+                <h1 id="home-title">
+                  {tr("Наука и проектирование для", "Илм ва лоиҳакашӣ барои сохтмони", "Science and design for")}{" "}
+                  <em>{tr("безопасного строительства", "бехатар", "safe construction")}</em>
+                </h1>
+                <p className="home-hero__lead">
+                  {tr(
+                    "Государственное унитарное предприятие «Научно-исследовательский институт «Строительство и архитектура»»: архитектура, строительство, исследования и проектирование.",
+                    "Корхонаи воҳиди давлатии «Пажӯҳишгоҳи илмию тадқиқотии «Сохтмон ва меъморӣ»» дар соҳаи меъморӣ, сохтмон, таҳқиқоти илмӣ ва лоиҳакашӣ фаъолият мекунад.",
+                    "A state unitary enterprise working in architecture, construction, scientific research and design in the Republic of Tajikistan.",
+                  )}
+                </p>
+                <div className="home-hero__actions">
+                  <Link className="home-btn home-btn--gold" href="/services">{tr("Услуги", "Хизматрасониҳо", "Services")} <ArrowRight size={17} aria-hidden="true" /></Link>
+                  <Link className="home-btn home-btn--ghost" href="/registry">{tr("Проверить сертификат", "Санҷидани сертификат", "Verify a certificate")}</Link>
+                </div>
+              </>
+            )}
           </div>
         </section>
 
@@ -110,6 +135,8 @@ export default function HomeContent() {
             <Link className="home-link" href="/activities">{tr("Подробно о деятельности", "Тафсилоти фаъолият", "More about our activities")} <ArrowUpRight size={16} aria-hidden="true" /></Link>
           </div>
         </section>
+
+        <HomeCmsSections />
 
         <section className="home-split" aria-labelledby="lab-title">
           <div className="home-split__photo">

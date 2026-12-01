@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { API_BASE } from "./api-config";
 import { useTr } from "./i18n";
+import { useCmsItems } from "./cms";
 
 const links = [
   { href: "/registry", ru: "Реестр сертификатов", tg: "Феҳристи сертификатҳо", en: "Certificate registry" },
@@ -21,6 +22,7 @@ const links = [
 export default function SiteFooter() {
   const tr = useTr();
   const [contacts, setContacts] = useState<Record<string, string>>({});
+  const cmsPages = useCmsItems("pages").filter((entry) => entry.data.slug && entry.data.title);
 
   useEffect(() => {
     const timer = window.setTimeout(async () => {
@@ -52,6 +54,9 @@ export default function SiteFooter() {
               {tr(ru, tg, en)}
               {href === "/architecture" && <ArrowRight size={14} aria-hidden="true" />}
             </Link>
+          ))}
+          {cmsPages.map((entry) => (
+            <Link href={`/pages/${encodeURIComponent(entry.data.slug)}`} key={entry.id}>{entry.data.title}</Link>
           ))}
         </nav>
         <span className="unified-site-footer__copyright">{tr("Официальная информация института · Республика Таджикистан", "Маълумоти расмии пажӯҳишгоҳ · Ҷумҳурии Тоҷикистон", "Official institute information · Republic of Tajikistan")}</span>

@@ -2741,5 +2741,5 @@
 
 /* anchor targets must clear the sticky site header */
 .architecture-site [id] {
-  scroll-margin-top: calc(var(--site-header-h, 0px) + 12px);
+  scroll-margin-top: calc(var(--site-header-h, 69px) + 61px);
 }

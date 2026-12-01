@@ -38,7 +38,7 @@ const apiBase = API_BASE;
 function formatDate(value: string, language: "tg" | "ru" | "en") {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
-  return new Intl.DateTimeFormat(language !== "tg" ? "ru-RU" : "tg-TJ", { day: "numeric", month: "long", year: "numeric" }).format(date);
+  return new Intl.DateTimeFormat(language === "en" ? "en-GB" : language === "tg" ? "tg-TJ" : "ru-RU", { day: "numeric", month: "long", year: "numeric" }).format(date);
 }
 
 function getReaderId() {
@@ -116,9 +116,9 @@ export default function NewsDetail({ id }: { id: string }) {
     <main className="architecture-site" lang={language}>
       <div className="portal-ribbon">
         <div className="portal-container portal-ribbon__inner">
-          <span>{language !== "tg" ? "Республика Таджикистан" : "Ҷумҳурии Тоҷикистон"}</span>
+          <span>{language === "en" ? "Republic of Tajikistan" : language === "tg" ? "Ҷумҳурии Тоҷикистон" : "Республика Таджикистан"}</span>
           <div className="portal-ribbon__actions">
-            <Link href="/news">{language !== "tg" ? "Назад к новостям" : "Бозгашт ба ахбор"}</Link>
+            <Link href="/news">{language === "en" ? "Back to news" : language === "tg" ? "Бозгашт ба ахбор" : "Назад к новостям"}</Link>
           </div>
         </div>
       </div>
@@ -127,14 +127,14 @@ export default function NewsDetail({ id }: { id: string }) {
 
       <section className="portal-container portal-news-detail">
         <Link className="portal-news-detail__back" href="/news">
-          <ArrowLeft size={16} /> {language !== "tg" ? "Все новости" : "Ба ҳамаи хабарҳо"}
+          <ArrowLeft size={16} /> {language === "en" ? "All news" : language === "tg" ? "Ба ҳамаи хабарҳо" : "Все новости"}
         </Link>
 
         {isLoading ? (
-          <p className="portal-news-detail__state"><LoaderCircle className="portal-news-spin" size={20} /> {language !== "tg" ? "Загрузка новости..." : "Хабар бор шуда истодааст..."}</p>
+          <p className="portal-news-detail__state"><LoaderCircle className="portal-news-spin" size={20} /> {language === "en" ? "Loading the news item..." : language === "tg" ? "Хабар бор шуда истодааст..." : "Загрузка новости..."}</p>
         ) : error ? (
           <div className="portal-news-detail__state portal-news-detail__state--error" role="alert">
-            <h1>{language !== "tg" ? "Новость не найдена" : "Хабар ёфт нашуд"}</h1>
+            <h1>{language === "en" ? "News item not found" : language === "tg" ? "Хабар ёфт нашуд" : "Новость не найдена"}</h1>
             <p>{error}</p>
           </div>
         ) : news ? (
@@ -167,8 +167,8 @@ export default function NewsDetail({ id }: { id: string }) {
             ))}
             <div className="portal-news-detail__content">{language !== "tg" ? news.content_ru || news.content : news.content}</div>
             <p className="portal-news-detail__readers">
-              <span>{language !== "tg" ? "Читателей" : "Хонандагон"}:</span> {news.view_count ?? 0}
-              {viewError && <small role="status">{language !== "tg" ? "Счётчик временно недоступен." : "Ҳисобкунаки хонандагон муваққатан дастнорас аст."}</small>}
+              <span>{language === "en" ? "Readers" : language === "tg" ? "Хонандагон" : "Читателей"}:</span> {news.view_count ?? 0}
+              {viewError && <small role="status">{language === "en" ? "The counter is temporarily unavailable." : language === "tg" ? "Ҳисобкунаки хонандагон муваққатан дастнорас аст." : "Счётчик временно недоступен."}</small>}
             </p>
             <p className="portal-news-detail__id">ID: {news.id}</p>
           </article>

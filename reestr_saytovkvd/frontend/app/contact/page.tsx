@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Alert, Box, Button, Card, CardContent, Container, Stack, TextField, Typography } from "@mui/material";
 import { SendOutlined } from "@mui/icons-material";
 import { API_BASE } from "../api-config";
@@ -14,6 +14,22 @@ export default function ContactPage() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
+  const [info, setInfo] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${API_BASE}/site-settings`, { signal: controller.signal })
+      .then((response) => (response.ok ? response.json() : {}))
+      .then((data: unknown) => data && typeof data === "object" && setInfo(data as Record<string, string>))
+      .catch(() => undefined);
+    return () => controller.abort();
+  }, []);
+  const details = [
+    { label: tr("Адрес", "Суроға", "Address"), value: info.address },
+    { label: tr("Телефон", "Телефон", "Phone"), value: info.phone, href: info.phone ? `tel:${info.phone.replace(/[^+\d]/g, "")}` : "" },
+    { label: "E-mail", value: info.email, href: info.email ? `mailto:${info.email}` : "" },
+    { label: tr("Часы работы", "Соатҳои корӣ", "Working hours"), value: info.working_hours },
+  ].filter((row) => row.value);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -59,6 +75,22 @@ export default function ContactPage() {
                 {tr("Напишите нам — мы ответим по указанным контактам.", "Ба мо нависед — мо тавассути тамоси нишондода ҷавоб медиҳем.", "Write to us and we will reply using the contact details you give.")}
               </Typography>
             </Box>
+            {details.length > 0 && (
+              <Card sx={{ borderRadius: 3 }} aria-label={tr("Контактные данные", "Маълумоти тамос", "Contact details")}>
+                <CardContent>
+                  <Stack component="dl" spacing={1.5} sx={{ m: 0 }}>
+                    {details.map((row) => (
+                      <Box key={row.label} sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "180px 1fr" }, gap: { xs: 0, sm: 2 } }}>
+                        <Typography component="dt" color="text.secondary">{row.label}</Typography>
+                        <Typography component="dd" sx={{ m: 0, fontWeight: 600, whiteSpace: "pre-line" }}>
+                          {row.href ? <a href={row.href} style={{ color: "inherit" }}>{row.value}</a> : row.value}
+                        </Typography>
+                      </Box>
+                    ))}
+                  </Stack>
+                </CardContent>
+              </Card>
+            )}
             {sent && <Alert severity="success">{tr("Сообщение отправлено. Спасибо!", "Паём фиристода шуд. Ташаккур!", "Message sent. Thank you!")}</Alert>}
             {error && <Alert severity="error" onClose={() => setError("")}>{error}</Alert>}
             <Card component="form" onSubmit={submit} sx={{ borderRadius: 3 }}>

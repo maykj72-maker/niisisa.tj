@@ -339,6 +339,29 @@ const TITLES: Record<string, string> = {
   pages: "Страницы", about: "О предприятии", settings: "Настройки", messages: "Сообщения и обратная связь", logs: "Логи",
 };
 
+const TITLES_EN: Record<string, string> = {
+  slides: "Slides", "home-blocks": "Home blocks", advantages: "Benefits", products: "Our products",
+  goods: "Goods", "goods-categories": "Goods categories", projects: "Projects", "project-categories": "Project categories",
+  pages: "Pages", about: "About the institute", settings: "Settings", messages: "Messages and feedback", logs: "Logs",
+};
+
+/** Where each admin section shows up on the public site: path to open and a plain description. */
+const WHERE: Record<string, { path?: string; ru: string; tg: string; en: string }> = {
+  slides: { path: "/", ru: "Главная страница: верхний экран. Если слайдов нет, показывается стандартный.", tg: "Саҳифаи асосӣ: экрани боло. Агар слайд набошад, экрани стандартӣ нишон дода мешавад.", en: "Home page: the top screen. With no slides, the default one is shown." },
+  "home-blocks": { path: "/", ru: "Главная страница: карточки под направлениями деятельности.", tg: "Саҳифаи асосӣ: кортҳо дар зери самтҳои фаъолият.", en: "Home page: cards below the areas of work." },
+  advantages: { path: "/", ru: "Главная страница: раздел «Почему выбирают нас».", tg: "Саҳифаи асосӣ: бахши «Чаро моро интихоб мекунанд».", en: "Home page: the “Why choose us” section." },
+  products: { path: "/", ru: "Главная страница: раздел «Наши продукты».", tg: "Саҳифаи асосӣ: бахши «Маҳсулоти мо».", en: "Home page: the “Our products” section." },
+  goods: { path: "/goods", ru: "Страница «Товары».", tg: "Саҳифаи «Молҳо».", en: "The Goods page." },
+  "goods-categories": { path: "/goods", ru: "Страница «Товары»: фильтр по категориям.", tg: "Саҳифаи «Молҳо»: филтр аз рӯи категория.", en: "The Goods page: category filter." },
+  projects: { path: "/projects", ru: "Страница «Проекты».", tg: "Саҳифаи «Лоиҳаҳо».", en: "The Projects page." },
+  "project-categories": { path: "/projects", ru: "Страница «Проекты»: фильтр по категориям.", tg: "Саҳифаи «Лоиҳаҳо»: филтр аз рӯи категория.", en: "The Projects page: category filter." },
+  pages: { ru: "Отдельная страница по адресу /pages/<адрес> и ссылка в подвале каждой страницы сайта.", tg: "Саҳифаи алоҳида дар суроғаи /pages/<суроға> ва истинод дар поёни ҳар саҳифаи сомона.", en: "A standalone page at /pages/<address> and a link in the footer of every page." },
+  about: { path: "/architecture#about", ru: "Страница «Институт»: после вводного блока об институте.", tg: "Саҳифаи «Пажӯҳишгоҳ»: баъд аз бахши муқаддимавӣ.", en: "The Institute page: after the introduction." },
+  settings: { path: "/contact", ru: "Страница «Контакты» и подвал сайта. Параметры: phone, email, address, working_hours.", tg: "Саҳифаи «Тамос» ва поёни сомона. Параметрҳо: phone, email, address, working_hours.", en: "The Contact page and the site footer. Keys: phone, email, address, working_hours." },
+  messages: { path: "/contact", ru: "Сообщения, которые посетители отправляют через форму на странице «Контакты».", tg: "Паёмҳое, ки меҳмонон тавассути шакл дар саҳифаи «Тамос» мефиристанд.", en: "Messages visitors send through the form on the Contact page." },
+  logs: { ru: "Служебный журнал действий. На сайте не отображается.", tg: "Журнали хизматии амалҳо. Дар сомона нишон дода намешавад.", en: "Internal action log. Not shown on the site." },
+};
+
 const TITLES_TG: Record<string, string> = {
   slides: "Слайдҳо", "home-blocks": "Блокҳои саҳифаи асосӣ", advantages: "Бартариҳо", products: "Маҳсулоти мо",
   goods: "Молҳо", "goods-categories": "Категорияҳои молҳо", projects: "Лоиҳаҳо", "project-categories": "Категорияҳои лоиҳаҳо",
@@ -351,7 +374,8 @@ function AdminSection() {
   const gate = useAdminGate();
   const [error, setError] = useState("");
   const onError = useCallback((text: string) => setError(text), []);
-  const title = TITLES[section] ? tr(TITLES[section], TITLES_TG[section] ?? TITLES[section]) : undefined;
+  const title = TITLES[section] ? tr(TITLES[section], TITLES_TG[section] ?? TITLES[section], TITLES_EN[section] ?? TITLES[section]) : undefined;
+  const where = WHERE[section];
 
   return (
     <Box className="utility-page utility-page--documents utility-page--with-dashboard" sx={{ minHeight: "100vh", pb: 6 }}>
@@ -365,6 +389,16 @@ function AdminSection() {
               <Typography variant="h3" component="h1" sx={{ fontWeight: 800, fontSize: { xs: 30, md: 40 } }}>
                 {title ?? tr("Раздел не найден", "Бахш ёфт нашуд", "Section not found")}
               </Typography>
+              {where && (
+                <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ mt: 1.5, alignItems: { sm: "center" } }}>
+                  <Typography color="text.secondary">{tr(where.ru, where.tg, where.en)}</Typography>
+                  {where.path && (
+                    <Button size="small" variant="outlined" href={where.path} target="_blank" rel="noopener noreferrer" sx={{ flexShrink: 0 }}>
+                      {tr("Открыть на сайте", "Дар сомона кушодан", "Open on the site")}
+                    </Button>
+                  )}
+                </Stack>
+              )}
             </Box>
             {error && <Alert severity="error" onClose={() => setError("")}>{error}</Alert>}
             {gate === "denied" && (

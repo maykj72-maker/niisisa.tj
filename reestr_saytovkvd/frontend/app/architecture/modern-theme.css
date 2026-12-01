@@ -986,7 +986,7 @@
 .portal-section-nav {
   position: sticky;
   z-index: 18;
-  top: 84px;
+  top: var(--site-header-h, 69px);
   border-bottom: 1px solid #e2eae3;
   background: rgba(248, 250, 247, 0.94);
   backdrop-filter: blur(12px);
@@ -1149,17 +1149,7 @@
   line-height: 1.9;
 }
 
-@media (max-width: 900px) {
-  .portal-section-nav {
-    top: 158px;
-  }
-}
-
 @media (max-width: 720px) {
-  .portal-section-nav {
-    top: 198px;
-  }
-
   .portal-section-nav__inner {
     min-height: 42px;
     gap: 18px;
@@ -1167,10 +1157,6 @@
 }
 
 @media (max-width: 560px) {
-  .portal-section-nav {
-    top: 208px;
-  }
-
   .portal-news-detail__content {
     font-size: 15px;
   }
@@ -2174,11 +2160,11 @@
   }
 }
 
-/* mobile: section nav scrolls away with the page instead of floating at a hardcoded offset */
-@media (max-width: 900px) {
-  .architecture-site .portal-section-nav,
-  .portal-section-nav {
-    position: static;
-    top: auto;
-  }
-}
+/* Admin "О предприятии" entries on /architecture */
+.cms-about { display: grid; gap: 32px; margin-top: 56px; }
+.cms-about__item { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: 32px; align-items: start; }
+.cms-about__item:not(:has(img)) { grid-template-columns: 1fr; }
+.cms-about__item img { width: 100%; height: auto; border-radius: 4px; display: block; }
+.cms-about__item h3 { margin: 0 0 12px; font-size: 24px; }
+.cms-about__item p { margin: 0 0 12px; line-height: 1.75; }
+@media (max-width: 720px) { .cms-about__item { grid-template-columns: 1fr; } }
