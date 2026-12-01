@@ -1,0 +1,36 @@
+/* Unified look for inner pages (services, documents, goods, projects, activities, contact, admin). */
+.utility-page { background: var(--n-stone-50); font-family: var(--font-geist-sans), Arial, sans-serif; }
+html[data-theme="dark"] .utility-page { background: var(--n-ink); }
+
+.utility-page .utility-page__hero {
+  padding: clamp(32px, 5vw, 64px) clamp(24px, 4vw, 56px);
+  border: 0;
+  border-radius: var(--n-radius);
+  background: var(--n-navy-900);
+  box-shadow: none;
+  border-left: 4px solid var(--n-gold);
+}
+.utility-page .utility-page__hero .MuiTypography-overline { color: var(--n-gold); font-weight: 700; letter-spacing: 0.16em; }
+.utility-page .utility-page__hero .MuiTypography-h3,
+.utility-page .utility-page__hero h1 { color: #fff; font-family: var(--n-display); font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; }
+.utility-page .utility-page__hero .MuiTypography-body1 { color: rgb(255 255 255 / 76%); }
+
+.utility-page .MuiCard-root,
+.utility-page .MuiPaper-root.MuiPaper-outlined {
+  border-radius: var(--n-radius);
+  border: 1px solid var(--n-line);
+  background: #fff;
+  box-shadow: none;
+}
+.utility-page .MuiCard-root:hover { border-color: var(--n-gold); box-shadow: 0 8px 24px rgb(12 27 46 / 8%); }
+html[data-theme="dark"] .utility-page .MuiCard-root { background: var(--n-navy-800); border-color: rgb(255 255 255 / 12%); }
+
+.utility-page .MuiButton-contained { background: var(--n-navy-900); color: #fff; border-radius: var(--n-radius); box-shadow: none; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.utility-page .MuiButton-contained:hover { background: var(--n-navy-700); box-shadow: none; }
+.utility-page .MuiChip-colorPrimary { background: var(--n-navy-900); color: #fff; }
+.utility-page .MuiChip-root { border-radius: var(--n-radius); font-weight: 600; }
+.utility-page :is(h1, h2, h3, h4, h5, h6, .MuiTypography-h6) { font-family: var(--n-display); }
+.utility-page a:focus-visible, .utility-page button:focus-visible { outline: 2px solid var(--n-gold); outline-offset: 2px; }
+
+.unified-site-footer { background: var(--n-navy-900); color: rgb(255 255 255 / 80%); border-top: 3px solid var(--n-gold); }
+.unified-site-footer a, .unified-site-footer strong { color: #fff; }

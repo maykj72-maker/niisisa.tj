@@ -1334,11 +1334,11 @@ export default function Home() {
             <Paper className="registry-hero" sx={{ p: 3, mb: 3, borderRadius: 4, border: "1px solid #dfeaf7" }}>
               <Stack direction={{ xs: "column", md: "row" }} sx={{ justifyContent: "space-between", alignItems: { xs: "flex-start", md: "center" }, gap: 2 }}>
                 <Box>
-                  <Typography variant="overline" color="primary.main" sx={{ letterSpacing: 2, fontWeight: 700 }}>{tr("Единый государственный портал", "Портали ягонаи давлатӣ")}</Typography>
-                  <Typography variant="h4" sx={{ fontWeight: 800, mb: 1 }}>{tr("Все сведения о реестре, лаборатории и сертификатах в одном месте", "Тамоми маълумот дар бораи феҳрист, озмоишгоҳ ва сертификатҳо дар як ҷо")}</Typography>
-                  <Typography variant="body1" color="text.secondary">{tr("Любой посетитель может посмотреть опубликованные сертификаты, новости и информацию о деятельности центра без отдельного входа.", "Ҳар як меҳмон метавонад сертификатҳои нашршуда, ахбор ва маълумот дар бораи фаъолияти марказро бидуни воридшавии алоҳида бубинад.")}</Typography>
+                  <Typography variant="overline" color="primary.main" sx={{ letterSpacing: 2, fontWeight: 700 }}>{tr("Единый государственный портал", "Портали ягонаи давлатӣ", "Unified state portal")}</Typography>
+                  <Typography variant="h4" sx={{ fontWeight: 800, mb: 1 }}>{tr("Все сведения о реестре, лаборатории и сертификатах в одном месте", "Тамоми маълумот дар бораи феҳрист, озмоишгоҳ ва сертификатҳо дар як ҷо", "Everything about the registry, the laboratory and certificates in one place")}</Typography>
+                  <Typography variant="body1" color="text.secondary">{tr("Любой посетитель может посмотреть опубликованные сертификаты, новости и информацию о деятельности центра без отдельного входа.", "Ҳар як меҳмон метавонад сертификатҳои нашршуда, ахбор ва маълумот дар бораи фаъолияти марказро бидуни воридшавии алоҳида бубинад.", "Any visitor can view published certificates, news and information about the centre without signing in.")}</Typography>
                 </Box>
-                <Chip label={tr("Открытый доступ", "Дастрасии кушод")} color="success" variant="filled" sx={{ fontWeight: 700 }} />
+                <Chip label={tr("Открытый доступ", "Дастрасии кушод", "Open access")} color="success" variant="filled" sx={{ fontWeight: 700 }} />
               </Stack>
             </Paper>
             <HomeCms />
@@ -1347,7 +1347,7 @@ export default function Home() {
           <Grid className="registry-auth-grid" container spacing={3} sx={{ mb: 3 }}>
             <Grid size={{ xs: 12 }}>
               <Box className="registry-auth-panel registry-auth-card">
-                <Stack direction="row" spacing={1} sx={{ mb: 3 }} role="tablist" aria-label={tr("Вход или регистрация", "Воридшавӣ ё бақайдгирӣ")}>
+                <Stack direction="row" spacing={1} sx={{ mb: 3 }} role="tablist" aria-label={tr("Вход или регистрация", "Воридшавӣ ё бақайдгирӣ", "Sign in or register")}>
                   <Button
                     className="registry-auth-tab"
                     type="button"
@@ -1361,7 +1361,7 @@ export default function Home() {
                       setShowPassword(false);
                     }}
                   >
-                    {tr("Войти", "Ворид шудан")}
+                    {tr("Войти", "Ворид шудан", "Sign in")}
                   </Button>
                   <Button
                     className="registry-auth-tab"
@@ -1376,20 +1376,20 @@ export default function Home() {
                       setShowPassword(false);
                     }}
                   >
-                    {tr("Регистрация", "Бақайдгирӣ")}
+                    {tr("Регистрация", "Бақайдгирӣ", "Registration")}
                   </Button>
                 </Stack>
 
                 {authMode === "login" ? (
                   <>
-                    <Typography className="registry-auth-title" variant="h5">{tr("С возвращением", "Хуш омадед")}</Typography>
-                    <Typography className="registry-auth-subtitle">{tr("Войдите в личный кабинет", "Ба кабинети шахсӣ ворид шавед")}</Typography>
+                    <Typography className="registry-auth-title" variant="h5">{tr("С возвращением", "Хуш омадед", "Welcome back")}</Typography>
+                    <Typography className="registry-auth-subtitle">{tr("Войдите в личный кабинет", "Ба кабинети шахсӣ ворид шавед", "Sign in to your account")}</Typography>
                     <form onSubmit={handleLogin}>
                       <Stack spacing={2}>
-                        <TextField required label={tr("Код пользователя или администратора", "Рамзи корбар ё маъмур")} value={loginCode} onChange={(e) => setLoginCode(e.target.value)} autoComplete="username" fullWidth slotProps={{ htmlInput: { minLength: 3, maxLength: 80, autoComplete: "username" }, input: { startAdornment: <InputAdornment position="start"><Badge /></InputAdornment> } }} />
+                        <TextField required label={tr("Код пользователя или администратора", "Рамзи корбар ё маъмур", "User or administrator code")} value={loginCode} onChange={(e) => setLoginCode(e.target.value)} autoComplete="username" fullWidth slotProps={{ htmlInput: { minLength: 3, maxLength: 80, autoComplete: "username" }, input: { startAdornment: <InputAdornment position="start"><Badge /></InputAdornment> } }} />
                         <TextField
                           required
-                          label={tr("Пароль", "Рамз")}
+                          label={tr("Пароль", "Рамз", "Password")}
                           type={showPassword ? "text" : "password"}
                           value={loginPassword}
                           onChange={(e) => setLoginPassword(e.target.value)}
@@ -1402,7 +1402,7 @@ export default function Home() {
                               endAdornment: (
                                 <InputAdornment position="end">
                                   <IconButton
-                                    aria-label={showPassword ? tr("Скрыть пароль", "Пинҳон кардани рамз") : tr("Показать пароль", "Нишон додани рамз")}
+                                    aria-label={showPassword ? tr("Скрыть пароль", "Пинҳон кардани рамз", "Hide password") : tr("Показать пароль", "Нишон додани рамз", "Show password")}
                                     aria-pressed={showPassword}
                                     onClick={() => setShowPassword((shown) => !shown)}
                                     edge="end"
@@ -1416,22 +1416,22 @@ export default function Home() {
                         />
                         {loginError && <Alert severity="error">{loginError}</Alert>}
                         <Button type="submit" variant="contained" size="large" disabled={loadingLogin} aria-busy={loadingLogin}>
-                          {loadingLogin ? tr("Вход...", "Воридшавӣ...") : tr("Войти", "Ворид шудан")}
+                          {loadingLogin ? tr("Вход...", "Воридшавӣ...", "Signing in...") : tr("Войти", "Ворид шудан", "Sign in")}
                         </Button>
                       </Stack>
                     </form>
                   </>
                 ) : (
                   <>
-                    <Typography className="registry-auth-title" variant="h5">{tr("Создать аккаунт", "Сохтани ҳисоб")}</Typography>
-                    <Typography className="registry-auth-subtitle">{tr("Зарегистрируйтесь как заявитель", "Ҳамчун довталаб бақайд шавед")}</Typography>
+                    <Typography className="registry-auth-title" variant="h5">{tr("Создать аккаунт", "Сохтани ҳисоб", "Create account")}</Typography>
+                    <Typography className="registry-auth-subtitle">{tr("Зарегистрируйтесь как заявитель", "Ҳамчун довталаб бақайд шавед", "Register as an applicant")}</Typography>
                     <form onSubmit={handleRegister}>
                       <Stack spacing={2}>
-                        <TextField required label={tr("ФИО", "Ному насаб")} value={registerName} onChange={(e) => setRegisterName(e.target.value)} autoComplete="name" fullWidth slotProps={{ htmlInput: { minLength: 3, maxLength: 160, autoComplete: "name" } }} />
-                        <TextField required label={tr("Придумайте код", "Рамзи худро ихтироъ кунед")} value={registerCode} onChange={(e) => setRegisterCode(e.target.value)} autoComplete="username" fullWidth slotProps={{ htmlInput: { minLength: 3, maxLength: 80, autoComplete: "username" } }} />
+                        <TextField required label={tr("ФИО", "Ному насаб", "Full name")} value={registerName} onChange={(e) => setRegisterName(e.target.value)} autoComplete="name" fullWidth slotProps={{ htmlInput: { minLength: 3, maxLength: 160, autoComplete: "name" } }} />
+                        <TextField required label={tr("Придумайте код", "Рамзи худро ихтироъ кунед", "Choose a code")} value={registerCode} onChange={(e) => setRegisterCode(e.target.value)} autoComplete="username" fullWidth slotProps={{ htmlInput: { minLength: 3, maxLength: 80, autoComplete: "username" } }} />
                         <TextField
                           required
-                          label={tr("Пароль (не менее 12 символов)", "Рамз (на камтар аз 12 аломат)")}
+                          label={tr("Пароль (не менее 12 символов)", "Рамз (на камтар аз 12 аломат)", "Password (at least 12 characters)")}
                           type={showPassword ? "text" : "password"}
                           value={registerPassword}
                           onChange={(e) => setRegisterPassword(e.target.value)}
@@ -1444,7 +1444,7 @@ export default function Home() {
                               endAdornment: (
                                 <InputAdornment position="end">
                                   <IconButton
-                                    aria-label={showPassword ? tr("Скрыть пароль", "Пинҳон кардани рамз") : tr("Показать пароль", "Нишон додани рамз")}
+                                    aria-label={showPassword ? tr("Скрыть пароль", "Пинҳон кардани рамз", "Hide password") : tr("Показать пароль", "Нишон додани рамз", "Show password")}
                                     aria-pressed={showPassword}
                                     onClick={() => setShowPassword((shown) => !shown)}
                                     edge="end"
@@ -1458,7 +1458,7 @@ export default function Home() {
                         />
                         {registerError && <Alert severity="error">{registerError}</Alert>}
                         <Button type="submit" variant="contained" size="large" disabled={loadingRegister} aria-busy={loadingRegister}>
-                          {loadingRegister ? tr("Регистрация...", "Бақайдгирӣ...") : tr("Зарегистрироваться", "Бақайд шудан")}
+                          {loadingRegister ? tr("Регистрация...", "Бақайдгирӣ...", "Registering...") : tr("Зарегистрироваться", "Бақайд шудан", "Register")}
                         </Button>
                       </Stack>
                     </form>
@@ -1484,11 +1484,11 @@ export default function Home() {
           <Paper className="registry-section-paper" sx={{ p: 3, mb: 3, borderRadius: 4, border: "1px solid #dfeaf7" }}>
             <Stack direction="row" sx={{ alignItems: "center", gap: 1, mb: 2 }}>
               <Visibility color="primary" />
-              <Typography variant="h5" sx={{ fontWeight: 800 }}>{tr("Новости и объявления", "Ахбор ва эълонҳо")}</Typography>
+              <Typography variant="h5" sx={{ fontWeight: 800 }}>{tr("Новости и объявления", "Ахбор ва эълонҳо", "News and announcements")}</Typography>
             </Stack>
             <Grid container spacing={2}>
               {news.length === 0 ? (
-                <Grid size={{ xs: 12 }}><Typography color="text.secondary">{tr("Новостей пока нет.", "Ҳоло ахбор нест.")}</Typography></Grid>
+                <Grid size={{ xs: 12 }}><Typography color="text.secondary">{tr("Новостей пока нет.", "Ҳоло ахбор нест.", "No news yet.")}</Typography></Grid>
               ) : news.map((item) => (
                 <Grid key={item.id} size={{ xs: 12, md: 6 }}>
                   <Card className="registry-news-card" sx={{ height: "100%", borderRadius: 3, border: "1px solid #e2e8f0" }}>
@@ -1534,7 +1534,7 @@ export default function Home() {
             <Stack direction={{ xs: "column", md: "row" }} sx={{ justifyContent: "space-between", alignItems: { xs: "flex-start", md: "center" }, mb: 3, gap: 2 }}>
               <Stack direction="row" sx={{ alignItems: "center", gap: 1 }}>
                 <Visibility color="primary" />
-                <Typography variant="h5" sx={{ fontWeight: 800 }}>{tr("Открытый реестр сертификатов", "Феҳристи кушоди сертификатҳо")}</Typography>
+                <Typography variant="h5" sx={{ fontWeight: 800 }}>{tr("Открытый реестр сертификатов", "Феҳристи кушоди сертификатҳо", "Open certificate registry")}</Typography>
               </Stack>
               <Stack direction={{ xs: "column", sm: "row" }} spacing={1.5} sx={{ width: { xs: "100%", md: "auto" } }}>
                 <TextField
@@ -1543,11 +1543,11 @@ export default function Home() {
                     setSearch(event.target.value);
                     setCertificatePage(0);
                   }}
-                  placeholder={tr("Поиск по ФИО или номеру", "Ҷустуҷӯ аз рӯи ному насаб ё рақам")}
+                  placeholder={tr("Поиск по ФИО или номеру", "Ҷустуҷӯ аз рӯи ному насаб ё рақам", "Search by name or number")}
                   size="small"
                   sx={{ width: { xs: "100%", sm: 300 } }}
                   slotProps={{
-                    htmlInput: { "aria-label": tr("Поиск по открытому реестру", "Ҷустуҷӯ дар феҳристи кушод") },
+                    htmlInput: { "aria-label": tr("Поиск по открытому реестру", "Ҷустуҷӯ дар феҳристи кушод", "Search the open registry") },
                     input: { startAdornment: <InputAdornment position="start"><Search /></InputAdornment> },
                   }}
                 />
@@ -1558,15 +1558,15 @@ export default function Home() {
               <Table>
                 <TableHead>
                   <TableRow>
-                    <TableCell sx={{ fontWeight: 800 }}>{tr("Рег. номер", "Рақами сабт")}</TableCell>
-                    <TableCell sx={{ fontWeight: 800 }}>{tr("ФИО", "Ному насаб")}</TableCell>
-                    <TableCell sx={{ fontWeight: 800 }}>{tr("Курс", "Курс")}</TableCell>
-                    <TableCell sx={{ fontWeight: 800 }}>{tr("Статус", "Ҳолат")}</TableCell>
+                    <TableCell sx={{ fontWeight: 800 }}>{tr("Рег. номер", "Рақами сабт", "Reg. number")}</TableCell>
+                    <TableCell sx={{ fontWeight: 800 }}>{tr("ФИО", "Ному насаб", "Full name")}</TableCell>
+                    <TableCell sx={{ fontWeight: 800 }}>{tr("Курс", "Курс", "Course")}</TableCell>
+                    <TableCell sx={{ fontWeight: 800 }}>{tr("Статус", "Ҳолат", "Status")}</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
                   {filteredCertificates.length === 0 ? (
-                    <TableRow><TableCell colSpan={4} align="center" sx={{ py: 5, color: "text.secondary" }}>{tr("Записей не найдено", "Сабт ёфт нашуд")}</TableCell></TableRow>
+                    <TableRow><TableCell colSpan={4} align="center" sx={{ py: 5, color: "text.secondary" }}>{tr("Записей не найдено", "Сабт ёфт нашуд", "No records found")}</TableCell></TableRow>
                   ) : filteredCertificates.map((record) => (
                     <TableRow key={record.id} hover>
                       <TableCell sx={{ fontWeight: 700 }}>{record.regNumber}</TableCell>
@@ -1595,7 +1595,7 @@ export default function Home() {
               rowsPerPage={CERTIFICATES_PER_PAGE}
               rowsPerPageOptions={[]}
               labelDisplayedRows={({ from, to, count }) => `${from}–${to} ${tr("из", "аз")} ${count}`}
-              getItemAriaLabel={(type) => type === "next" ? tr("Следующая страница", "Саҳифаи оянда") : tr("Предыдущая страница", "Саҳифаи гузашта")}
+              getItemAriaLabel={(type) => type === "next" ? tr("Следующая страница", "Саҳифаи оянда", "Next page") : tr("Предыдущая страница", "Саҳифаи гузашта", "Previous page")}
               onPageChange={(_, page) => setCertificatePage(page)}
             />
           </Paper>
@@ -1986,13 +1986,13 @@ export default function Home() {
         {(user.role !== "admin" || isAdminNews) && <Paper id="dashboard-news" sx={{ p: 3, mb: 3, borderRadius: 4, border: "1px solid #dfeaf7" }}>
           <Stack direction="row" sx={{ alignItems: "center", gap: 1, mb: 2 }}>
             <Visibility color="primary" />
-            <Typography variant="h5" sx={{ fontWeight: 800 }}>{tr("Новости и объявления", "Ахбор ва эълонҳо")}</Typography>
+            <Typography variant="h5" sx={{ fontWeight: 800 }}>{tr("Новости и объявления", "Ахбор ва эълонҳо", "News and announcements")}</Typography>
           </Stack>
 
           <Grid container spacing={2}>
             {news.length === 0 ? (
               <Grid size={{ xs: 12 }}>
-                <Typography color="text.secondary">{tr("Новостей пока нет.", "Ҳоло ахбор нест.")}</Typography>
+                <Typography color="text.secondary">{tr("Новостей пока нет.", "Ҳоло ахбор нест.", "No news yet.")}</Typography>
               </Grid>
             ) : news.map((item) => (
               <Grid key={item.id} size={{ xs: 12, md: 6 }}>
@@ -2105,7 +2105,7 @@ export default function Home() {
               {!isApplicant && <TextField value={search} onChange={(e) => {
                 setSearch(e.target.value);
                 setCertificatePage(0);
-              }} placeholder={tr("Поиск по ФИО или номеру", "Ҷустуҷӯ аз рӯи ному насаб ё рақам")} size="small" slotProps={{ input: { startAdornment: <InputAdornment position="start"><Search /></InputAdornment> } }} />}
+              }} placeholder={tr("Поиск по ФИО или номеру", "Ҷустуҷӯ аз рӯи ному насаб ё рақам", "Search by name or number")} size="small" slotProps={{ input: { startAdornment: <InputAdornment position="start"><Search /></InputAdornment> } }} />}
               <TextField select size="small" value={statusFilter} onChange={(e) => {
                 setStatusFilter(e.target.value as "all" | Status);
                 setCertificatePage(0);
@@ -2127,10 +2127,10 @@ export default function Home() {
             <Table>
               <TableHead>
                 <TableRow>
-                  <TableCell sx={{ fontWeight: 800 }}>{tr("Рег. номер", "Рақами сабт")}</TableCell>
-                  <TableCell sx={{ fontWeight: 800 }}>{tr("ФИО", "Ному насаб")}</TableCell>
-                  <TableCell sx={{ fontWeight: 800 }}>{tr("Курс", "Курс")}</TableCell>
-                  <TableCell sx={{ fontWeight: 800 }}>{tr("Статус", "Ҳолат")}</TableCell>
+                  <TableCell sx={{ fontWeight: 800 }}>{tr("Рег. номер", "Рақами сабт", "Reg. number")}</TableCell>
+                  <TableCell sx={{ fontWeight: 800 }}>{tr("ФИО", "Ному насаб", "Full name")}</TableCell>
+                  <TableCell sx={{ fontWeight: 800 }}>{tr("Курс", "Курс", "Course")}</TableCell>
+                  <TableCell sx={{ fontWeight: 800 }}>{tr("Статус", "Ҳолат", "Status")}</TableCell>
                   <TableCell sx={{ fontWeight: 800 }}>QR</TableCell>
                   <TableCell sx={{ fontWeight: 800 }}>Действия</TableCell>
                 </TableRow>
@@ -2187,7 +2187,7 @@ export default function Home() {
             rowsPerPage={CERTIFICATES_PER_PAGE}
             rowsPerPageOptions={[]}
             labelDisplayedRows={({ from, to, count }) => `${from}–${to} ${tr("из", "аз")} ${count}`}
-              getItemAriaLabel={(type) => type === "next" ? tr("Следующая страница", "Саҳифаи оянда") : tr("Предыдущая страница", "Саҳифаи гузашта")}
+              getItemAriaLabel={(type) => type === "next" ? tr("Следующая страница", "Саҳифаи оянда", "Next page") : tr("Предыдущая страница", "Саҳифаи гузашта", "Previous page")}
             onPageChange={(_, page) => setCertificatePage(page)}
           />
         </Paper>}

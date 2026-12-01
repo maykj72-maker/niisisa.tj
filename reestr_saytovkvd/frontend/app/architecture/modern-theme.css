@@ -7,7 +7,7 @@
   --portal-line: #dce6ef;
   color: var(--portal-ink);
   background: #fff;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
 }
 
 .portal-container {
@@ -92,7 +92,7 @@
 .portal-hero h1 {
   max-width: 720px;
   color: #122b45;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
   font-size: clamp(42px, 5vw, 70px);
   font-weight: 750;
   line-height: 1.08;
@@ -204,7 +204,7 @@
 .portal-gallery-section__heading h3,
 .portal-news__gallery h3 {
   color: #122b45;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
   font-weight: 700;
   letter-spacing: -0.035em;
 }
@@ -274,7 +274,7 @@
 
 .portal-news-feed__heading h3 {
   color: #122b45;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
   font-weight: 700;
 }
 

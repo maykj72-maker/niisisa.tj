@@ -10,7 +10,6 @@ import {
   FlaskConical,
   GraduationCap,
   Landmark,
-  Languages,
   Mail,
   MapPinned,
   Monitor,
@@ -21,7 +20,7 @@ import {
 } from "lucide-react";
 import NewsFeed from "./news-feed";
 import PhotoGallery from "./photo-gallery";
-import { setSiteLanguage, useSiteLanguage } from "./site-language";
+import { useSiteLanguage } from "./site-language";
 import { motion } from "framer-motion";
 import SiteNavigation from "../site-navigation";
 import {
@@ -317,27 +316,6 @@ export default function ArchitecturePage() {
             <a href={copy("governmentUrl")} target="_blank" rel="noreferrer">
               {copy("governmentLink")} <ArrowUpRight size={14} />
             </a>
-            <div className="portal-language-switch" aria-label={language !== "tg" ? "Язык сайта" : "Забони сомона"}>
-              <Languages size={14} aria-hidden="true" />
-              <button
-                type="button"
-                aria-pressed={language === "tg"}
-                onClick={() => {
-                  setSiteLanguage("tg");
-                }}
-              >
-                TJ
-              </button>
-              <button
-                type="button"
-                aria-pressed={language === "ru"}
-                onClick={() => {
-                  setSiteLanguage("ru");
-                }}
-              >
-                RU
-              </button>
-            </div>
           </div>
         </div>
       </div>
