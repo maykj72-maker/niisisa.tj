@@ -42,3 +42,10 @@
 .n-hdr .language-toggle button[aria-pressed="true"] { background: var(--n-gold); color: var(--n-ink); }
 .n-hdr .theme-toggle { min-height: 40px; border-radius: var(--n-radius); border: 1px solid rgb(255 255 255 / 25%); background: transparent; color: #fff; }
 html .n-hdr .theme-toggle, html[data-theme] .n-hdr .theme-toggle { background: transparent; color: #fff; border-color: rgb(255 255 255 / 25%); }
+
+/* Very narrow phones (320px): keep the header inside the viewport */
+@media (max-width: 360px) {
+  .n-hdr__brand span { display: none; }
+  .n-hdr__bar { gap: 6px; }
+  .n-hdr .language-toggle button { padding-inline: 5px; }
+}
