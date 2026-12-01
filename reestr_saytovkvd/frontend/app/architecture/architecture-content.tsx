@@ -259,7 +259,7 @@ const contactIcons: Record<string, typeof Mail> = { Phone, Mail, Landmark };
 
 export default function ArchitecturePage() {
   useEffect(() => {
-    const header = document.querySelector(".unified-site-header") as HTMLElement | null;
+    const header = document.querySelector(".n-hdr") as HTMLElement | null;
     if (!header) return;
     const set = () => document.documentElement.style.setProperty("--site-header-h", `${header.offsetHeight}px`);
     set();
